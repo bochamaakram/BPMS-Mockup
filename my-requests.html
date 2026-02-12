@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Requests - Enterprise App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .filter-bar {
+            background: white;
+            padding: 16px;
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+            display: flex;
+            gap: 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .filter-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .filter-btn.active {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary-main);
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .request-table-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search requests by ID...">
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">AJ</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">My Requests</h1>
+                        <p class="page-subtitle">Track the status of your submissions.</p>
+                    </div>
+                </div>
+
+                <div class="request-table-card animate-fade-in">
+                    <div class="filter-bar">
+                        <div class="filter-btn active">All Requests</div>
+                        <div class="filter-btn">Pending</div>
+                        <div class="filter-btn">Approved</div>
+                        <div class="filter-btn">Rejected</div>
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Type</th>
+                                <th>Subject</th>
+                                <th>Date Submitted</th>
+                                <th>Current Stage</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#REQ-2024-001</td>
+                                <td>Leave</td>
+                                <td>Annual Leave (Dec 20-25)</td>
+                                <td>Oct 12, 2024</td>
+                                <td>Manager Approval</td>
+                                <td><span class="status-badge status-approved">Approved</span></td>
+                                <td><i class="fa-solid fa-chevron-right"
+                                        style="color: var(--text-muted); cursor: pointer;"></i></td>
+                            </tr>
+                            <tr>
+                                <td>#REQ-2024-045</td>
+                                <td>Expense</td>
+                                <td>Q3 Team Lunch</td>
+                                <td>Nov 01, 2024</td>
+                                <td>Finance Review</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                                <td><i class="fa-solid fa-chevron-right"
+                                        style="color: var(--text-muted); cursor: pointer;"></i></td>
+                            </tr>
+                            <tr>
+                                <td>#REQ-2024-098</td>
+                                <td>IT Asset</td>
+                                <td>New Monitor Request</td>
+                                <td>Nov 10, 2024</td>
+                                <td>IT Procurement</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                                <td><i class="fa-solid fa-chevron-right"
+                                        style="color: var(--text-muted); cursor: pointer;"></i></td>
+                            </tr>
+                            <tr>
+                                <td>#REQ-2024-112</td>
+                                <td>Travel</td>
+                                <td>Conference in Paris</td>
+                                <td>Nov 15, 2024</td>
+                                <td>Director Approval</td>
+                                <td><span class="status-badge status-rejected">Rejected</span></td>
+                                <td><i class="fa-solid fa-chevron-right"
+                                        style="color: var(--text-muted); cursor: pointer;"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

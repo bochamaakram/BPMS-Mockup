@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Performance - Enterprise App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .performance-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .chart-placeholder {
+            background: #f8fafc;
+            border-radius: var(--radius-md);
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            border: 2px dashed #cbd5e1;
+        }
+
+        .member-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .member-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: var(--radius-md);
+            background: #f8fafc;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 6px;
+            width: 100px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-main);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search team metrics...">
+                </div>
+                <div class="user-profile">
+                    <div class="avatar" style="background: var(--accent-main); color: white;">PM</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Team Performance</h1>
+                        <p class="page-subtitle">Engineering - Q4 Overview</p>
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn btn-secondary"><i class="fa-solid fa-download"></i> Export Report</button>
+                    </div>
+                </div>
+
+                <div class="grid-4" style="margin-bottom: 32px;">
+                    <div class="card stat-card">
+                        <div class="stat-header">
+                            <div class="stat-value">92%</div>
+                            <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">
+                                <i class="fa-solid fa-check-circle"></i>
+                            </div>
+                        </div>
+                        <div class="stat-label">Task Completion Rate</div>
+                        <div class="stat-trend trend-up"><i class="fa-solid fa-arrow-up"></i> 5% vs last month</div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-header">
+                            <div class="stat-value">42</div>
+                            <div class="stat-icon"
+                                style="background: rgba(59, 130, 246, 0.1); color: var(--primary-main);">
+                                <i class="fa-solid fa-code-branch"></i>
+                            </div>
+                        </div>
+                        <div class="stat-label">Active Projects</div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-header">
+                            <div class="stat-value">4.8</div>
+                            <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="stat-label">Avg. Satisfaction</div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-header">
+                            <div class="stat-value">12h</div>
+                            <div class="stat-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--danger);">
+                                <i class="fa-solid fa-stopwatch"></i>
+                            </div>
+                        </div>
+                        <div class="stat-label">Avg. Turnaround</div>
+                        <div class="stat-trend trend-down"><i class="fa-solid fa-arrow-down"></i> 2h faster</div>
+                    </div>
+                </div>
+
+                <div class="performance-grid animate-fade-in">
+                    <div class="card">
+                        <h3 style="margin-bottom: 24px;">Productivity Trends</h3>
+                        <div class="chart-placeholder">
+                            <i class="fa-solid fa-chart-area" style="font-size: 3rem; margin-bottom: 12px;"></i>
+                            <span>[Chart: Weekly Velocity vs Capacity]</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin-bottom: 24px;">Project Status</h3>
+                        <div style="display: flex; flex-direction: column; gap: 20px;">
+                            <div>
+                                <div
+                                    style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px;">
+                                    <span>Project Alpha</span>
+                                    <span style="font-weight: 600;">75%</span>
+                                </div>
+                                <div class="progress-bar" style="width: 100%;">
+                                    <div class="progress-fill" style="width: 75%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div
+                                    style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px;">
+                                    <span>Website Redesign</span>
+                                    <span style="font-weight: 600;">30%</span>
+                                </div>
+                                <div class="progress-bar" style="width: 100%;">
+                                    <div class="progress-fill" style="width: 30%; background: var(--warning);"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div
+                                    style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px;">
+                                    <span>Mobile App</span>
+                                    <span style="font-weight: 600;">90%</span>
+                                </div>
+                                <div class="progress-bar" style="width: 100%;">
+                                    <div class="progress-fill" style="width: 90%; background: var(--success);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-fade-in">
+                    <h3 style="margin-bottom: 24px;">Team Members</h3>
+                    <div class="grid-3">
+                        <div class="member-card">
+                            <div class="avatar" style="width: 32px; height: 32px; font-size: 0.8rem;">JD</div>
+                            <div>
+                                <div style="font-weight: 600; font-size: 0.9rem;">John Doe</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">Senior Dev</div>
+                            </div>
+                            <span class="status-badge status-approved" style="margin-left: auto;">Online</span>
+                        </div>
+                        <div class="member-card">
+                            <div class="avatar"
+                                style="width: 32px; height: 32px; font-size: 0.8rem; background: #f0f9ff; color: #0284c7;">
+                                AC</div>
+                            <div>
+                                <div style="font-weight: 600; font-size: 0.9rem;">Alice Cooper</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">Designer</div>
+                            </div>
+                            <span class="status-badge status-pending" style="margin-left: auto;">Away</span>
+                        </div>
+                        <div class="member-card">
+                            <div class="avatar"
+                                style="width: 32px; height: 32px; font-size: 0.8rem; background: #fef2f2; color: #dc2626;">
+                                Bob</div>
+                            <div>
+                                <div style="font-weight: 600; font-size: 0.9rem;">Bob Smith</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">QA Lead</div>
+                            </div>
+                            <span class="status-badge status-approved" style="margin-left: auto;">In Meeting</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

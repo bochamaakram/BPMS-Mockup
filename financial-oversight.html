@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Oversight - Enterprise App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .budget-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e2e8f0;
+        }
+
+        .budget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search budgets, transactions...">
+                </div>
+                <div class="user-profile">
+                    <div class="avatar" style="background: var(--accent-main); color: white;">CF</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Financial Oversight</h1>
+                        <p class="page-subtitle">Q4 Budget Monitoring - Fiscal Year 2024</p>
+                    </div>
+                </div>
+
+                <div class="grid-4 animate-fade-in" style="margin-bottom: 32px;">
+                    <div class="card stat-card">
+                        <div class="stat-header">
+                            <div class="stat-value">$1.2M</div>
+                            <div class="stat-icon"
+                                style="background: var(--primary-surface); color: var(--primary-main);">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                        </div>
+                        <div class="stat-label">Total Budget (Q4)</div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-header">
+                            <div class="stat-value">$840k</div>
+                            <div class="stat-icon" style="background: var(--warning-bg); color: var(--warning);">
+                                <i class="fa-solid fa-money-bill-wave"></i>
+                            </div>
+                        </div>
+                        <div class="stat-label">Actual Spend</div>
+                        <div class="stat-trend trend-up"><i class="fa-solid fa-arrow-up"></i> 70% utilized</div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-header">
+                            <div class="stat-value">$360k</div>
+                            <div class="stat-icon" style="background: var(--success-bg); color: var(--success);">
+                                <i class="fa-solid fa-piggy-bank"></i>
+                            </div>
+                        </div>
+                        <div class="stat-label">Remaining</div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-header">
+                            <div class="stat-value">12</div>
+                            <div class="stat-icon" style="background: var(--danger-bg); color: var(--danger);">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                        </div>
+                        <div class="stat-label">Pending Approval > $5k</div>
+                    </div>
+                </div>
+
+                <div class="grid-2 animate-fade-in" style="margin-bottom: 24px;">
+                    <div class="budget-card">
+                        <div class="budget-header">
+                            <h3>Department Budget Utilization</h3>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 24px;">
+                            <div>
+                                <div
+                                    style="display: flex; justify-content: space-between; font-weight: 500; font-size: 0.95rem; margin-bottom: 8px;">
+                                    <span>Engineering</span>
+                                    <span>$450k / $600k</span>
+                                </div>
+                                <div class="progress-bar" style="width: 100%; height: 10px;">
+                                    <div class="progress-fill" style="width: 75%; background: var(--primary-main);">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div
+                                    style="display: flex; justify-content: space-between; font-weight: 500; font-size: 0.95rem; margin-bottom: 8px;">
+                                    <span>Marketing</span>
+                                    <span>$280k / $300k</span>
+                                </div>
+                                <div class="progress-bar" style="width: 100%; height: 10px;">
+                                    <div class="progress-fill" style="width: 93%; background: var(--warning);"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div
+                                    style="display: flex; justify-content: space-between; font-weight: 500; font-size: 0.95rem; margin-bottom: 8px;">
+                                    <span>Sales</span>
+                                    <span>$90k / $200k</span>
+                                </div>
+                                <div class="progress-bar" style="width: 100%; height: 10px;">
+                                    <div class="progress-fill" style="width: 45%; background: var(--success);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="budget-card">
+                        <div class="budget-header">
+                            <h3>High-Value Expense Requests</h3>
+                            <a href="#" style="color: var(--primary-main); font-size: 0.9rem;">View All</a>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th
+                                        style="text-transform: uppercase; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; border-bottom: 2px solid #e2e8f0;">
+                                        Item</th>
+                                    <th
+                                        style="text-transform: uppercase; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; border-bottom: 2px solid #e2e8f0;">
+                                        Dept</th>
+                                    <th
+                                        style="text-transform: uppercase; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; border-bottom: 2px solid #e2e8f0;">
+                                        Amount</th>
+                                    <th
+                                        style="text-transform: uppercase; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; border-bottom: 2px solid #e2e8f0;">
+                                        Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Server Upgrade</td>
+                                    <td>Eng</td>
+                                    <td>$12,500</td>
+                                    <td><button class="btn btn-primary"
+                                            style="padding: 4px 12px; font-size: 0.75rem;">Review</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Q4 Ad Campaign</td>
+                                    <td>Mkt</td>
+                                    <td>$45,000</td>
+                                    <td><button class="btn btn-primary"
+                                            style="padding: 4px 12px; font-size: 0.75rem;">Review</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Team Offsite</td>
+                                    <td>HR</td>
+                                    <td>$8,200</td>
+                                    <td><button class="btn btn-primary"
+                                            style="padding: 4px 12px; font-size: 0.75rem;">Review</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

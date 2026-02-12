@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Logs - Enterprise App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .log-table td {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+
+        .action-create {
+            color: var(--success);
+        }
+
+        .action-delete {
+            color: var(--danger);
+        }
+
+        .action-update {
+            color: var(--warning);
+        }
+
+        .action-login {
+            color: var(--primary-main);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div style="font-weight: 600; font-size: 1.1rem;">System Audit Trails</div>
+                <div class="user-profile">
+                    <div class="avatar" style="background: var(--primary-dark); color: white;">ADM</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+
+                <div class="card animate-fade-in"
+                    style="padding: 0; overflow: hidden; height: calc(100vh - 140px); display: flex; flex-direction: column;">
+                    <div
+                        style="padding: 16px; border-bottom: 1px solid #f1f5f9; display: flex; gap: 12px; background: #f8fafc;">
+                        <input type="text" class="search-input" placeholder="Search by User, IP, or Action ID..."
+                            style="max-width: 300px;">
+                        <select class="search-input" style="max-width: 150px;">
+                            <option>All Actions</option>
+                            <option>LOGIN</option>
+                            <option>CREATE</option>
+                            <option>UPDATE</option>
+                            <option>DELETE</option>
+                        </select>
+                        <input type="date" class="search-input" style="max-width: 150px;">
+                        <button class="btn btn-secondary" style="margin-left: auto;"><i
+                                class="fa-solid fa-download"></i> Export CSV</button>
+                    </div>
+
+                    <div style="overflow: auto; flex: 1;">
+                        <table class="data-table log-table">
+                            <thead>
+                                <tr style="background: #f8fafc; position: sticky; top: 0;">
+                                    <th>Timestamp</th>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Action</th>
+                                    <th>Resource</th>
+                                    <th>IP Address</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2024-10-24 14:32:01</td>
+                                    <td>Sarah Connor</td>
+                                    <td>Manager</td>
+                                    <td class="action-update">UPDATE</td>
+                                    <td>REQ-2024-001</td>
+                                    <td>192.168.1.45</td>
+                                    <td>Changed status to APPROVED</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-10-24 14:30:15</td>
+                                    <td>John Doe</td>
+                                    <td>Employee</td>
+                                    <td class="action-login">LOGIN</td>
+                                    <td>AUTH_SESSION</td>
+                                    <td>192.168.1.102</td>
+                                    <td>Successful login via SSO</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-10-24 12:15:00</td>
+                                    <td>Root Admin</td>
+                                    <td>Admin</td>
+                                    <td class="action-create">CREATE</td>
+                                    <td>USER_ID_552</td>
+                                    <td>10.0.0.5</td>
+                                    <td>Created user 'Mike Ross'</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-10-24 11:45:22</td>
+                                    <td>Root Admin</td>
+                                    <td>Admin</td>
+                                    <td class="action-update">UPDATE</td>
+                                    <td>WORKFLOW_EXP_V2</td>
+                                    <td>10.0.0.5</td>
+                                    <td>Modified approval threshold to $500</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-10-24 09:12:44</td>
+                                    <td>David Kim</td>
+                                    <td>Employee</td>
+                                    <td class="action-create">CREATE</td>
+                                    <td>REQ-2024-045</td>
+                                    <td>192.168.1.88</td>
+                                    <td>Submitted 'Expense' request</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-10-23 23:55:10</td>
+                                    <td>System Bot</td>
+                                    <td>System</td>
+                                    <td class="action-delete">DELETE</td>
+                                    <td>LOG_ARCHIVE_OLD</td>
+                                    <td>localhost</td>
+                                    <td>Auto-purged logs > 1 year</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

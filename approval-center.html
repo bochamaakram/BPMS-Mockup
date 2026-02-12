@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approval Center - Enterprise App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .split-view {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 24px;
+            height: calc(100vh - 180px);
+            /* Adjust based on header/padding */
+        }
+
+        .request-list-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .request-list-header {
+            padding: 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .request-list {
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .request-item {
+            padding: 16px;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .request-item:hover {
+            background: #f8fafc;
+        }
+
+        .request-item.active {
+            background: rgba(59, 130, 246, 0.05);
+            border-left-color: var(--primary-main);
+        }
+
+        .req-user {
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .req-time {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .req-subject {
+            font-size: 0.9rem;
+            margin-top: 4px;
+            color: var(--text-main);
+        }
+
+        .req-summary {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .request-detail-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .detail-header {
+            padding: 24px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+
+        .detail-content {
+            padding: 24px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .detail-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #f1f5f9;
+            background: #f8fafc;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .key-value-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .kv-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .kv-value {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search approvals...">
+                </div>
+                <div class="user-profile">
+                    <div style="text-align: right; margin-right: 8px;">
+                        <div style="font-weight: 600; font-size: 0.9rem;">Sarah Connor</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">HR Manager</div>
+                    </div>
+                    <div class="avatar" style="background: var(--accent-main); color: white;">SC</div>
+                </div>
+            </header>
+
+            <div class="page-content" style="height: 100vh; overflow: hidden; padding-bottom: 0;">
+                <div class="page-header" style="margin-bottom: 16px;">
+                    <div>
+                        <h1 class="page-title">Approval Center</h1>
+                        <p class="page-subtitle">5 requests waiting for your action.</p>
+                    </div>
+                </div>
+
+                <div class="split-view animate-fade-in">
+                    <!-- List Side -->
+                    <div class="request-list-card">
+                        <div class="request-list-header">
+                            <input type="text" class="search-input" placeholder="Filter..."
+                                style="padding: 8px 16px 8px 36px; font-size: 0.85rem;">
+                            <i class="fa-solid fa-filter"
+                                style="position: absolute; right: 28px; top: 28px; color: var(--text-muted);"></i>
+                        </div>
+                        <div class="request-list">
+                            <div class="request-item active">
+                                <div class="req-user">John Smith <span class="req-time">2h ago</span></div>
+                                <div class="req-subject">Leave Request: Annual</div>
+                                <div class="req-summary">Requesting 5 days off in Dec for family...</div>
+                            </div>
+                            <div class="request-item">
+                                <div class="req-user">Emily Chen <span class="req-time">5h ago</span></div>
+                                <div class="req-subject">Expense: Client Dinner</div>
+                                <div class="req-summary">$150.00 for dinner with Acme Corp...</div>
+                            </div>
+                            <div class="request-item">
+                                <div class="req-user">Mike Ross <span class="req-time">1d ago</span></div>
+                                <div class="req-subject">Equipment Request</div>
+                                <div class="req-summary">New ergonomic chair for home office...</div>
+                            </div>
+                            <div class="request-item">
+                                <div class="req-user">David Kim <span class="req-time">Jan 12</span></div>
+                                <div class="req-subject">Training Budget</div>
+                                <div class="req-summary">React Advanced Course fee reimbursement...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detail Side -->
+                    <div class="request-detail-card">
+                        <div class="detail-header">
+                            <div>
+                                <h2 style="font-size: 1.5rem; margin-bottom: 4px;">Leave Request: Annual</h2>
+                                <span class="status-badge status-pending">Pending Approval</span>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 0.9rem; color: var(--text-muted);">Request ID</div>
+                                <div style="font-weight: 600;">#REQ-2024-001</div>
+                            </div>
+                        </div>
+
+                        <div class="detail-content">
+                            <div class="key-value-grid">
+                                <div>
+                                    <div class="kv-label">Employee</div>
+                                    <div class="kv-value">John Smith <span
+                                            style="font-size: 0.8rem; font-weight: 400; color: var(--text-muted);">(Software
+                                            Engineer)</span></div>
+                                </div>
+                                <div>
+                                    <div class="kv-label">Submitted On</div>
+                                    <div class="kv-value">Oct 12, 2024 at 09:30 AM</div>
+                                </div>
+                                <div>
+                                    <div class="kv-label">Leave Type</div>
+                                    <div class="kv-value">Annual Leave (Vacation)</div>
+                                </div>
+                                <div>
+                                    <div class="kv-label">Duration</div>
+                                    <div class="kv-value">5 Days (Dec 20 - Dec 25)</div>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 24px;">
+                                <div class="kv-label">Reason / Comments</div>
+                                <div
+                                    style="background: #f8fafc; padding: 16px; border-radius: 8px; font-size: 0.95rem; border: 1px solid #e2e8f0;">
+                                    Planning to take the week before Christmas off to visit family. All current tasks
+                                    will be handed over to Mike before I leave.
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 24px;">
+                                <div class="kv-label">Entitlement Balance</div>
+                                <div style="display: flex; gap: 16px; margin-top: 8px;">
+                                    <div style="padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; flex: 1;">
+                                        <div style="font-size: 0.8rem; color: var(--text-muted);">Annual Total</div>
+                                        <div style="font-weight: 700; font-size: 1.1rem;">25 Days</div>
+                                    </div>
+                                    <div style="padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; flex: 1;">
+                                        <div style="font-size: 0.8rem; color: var(--text-muted);">Remaining</div>
+                                        <div style="font-weight: 700; font-size: 1.1rem; color: var(--success);">12 Days
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-footer">
+                            <button class="btn btn-secondary">Request Changes</button>
+                            <button class="btn" style="background: var(--danger-icon); color: white;">Reject</button>
+                            <button class="btn" style="background: var(--success); color: white;">Approve
+                                Request</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruitment Pipeline - Enterprise App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .kanban-board {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            height: calc(100vh - 160px);
+            padding-bottom: 20px;
+        }
+
+        .kanban-column {
+            min-width: 300px;
+            width: 300px;
+            background: #f8fafc;
+            border-radius: var(--radius-md);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2e8f0;
+        }
+
+        .column-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding: 0 4px;
+        }
+
+        .column-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .bg-applied {
+            border-top: 3px solid var(--text-muted);
+        }
+
+        .bg-screen {
+            border-top: 3px solid var(--info);
+        }
+
+        .bg-interview {
+            border-top: 3px solid var(--warning-icon);
+        }
+
+        .bg-offer {
+            border-top: 3px solid #8b5cf6;
+            /* Keep purple for offer as it differs from info/primary */
+        }
+
+        .bg-hired {
+            border-top: 3px solid var(--success);
+        }
+
+        .candidate-card {
+            background: white;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-sm);
+            cursor: grab;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .candidate-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .c-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .c-role {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .c-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .c-tag {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: #f1f5f9;
+            color: var(--text-muted);
+        }
+
+        .c-rating {
+            margin-left: auto;
+            font-size: 0.8rem;
+            color: #fbbf24;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search candidates...">
+                </div>
+                <div class="user-profile">
+                    <div class="avatar" style="background: var(--accent-main); color: white;">HR</div>
+                </div>
+            </header>
+
+            <div class="page-content" style="overflow: hidden;">
+                <div class="page-header" style="margin-bottom: 24px;">
+                    <div>
+                        <h1 class="page-title">Recruitment Pipeline</h1>
+                        <p class="page-subtitle">Managing 14 active candidates.</p>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="fa-solid fa-plus"></i> Add Candidate
+                    </button>
+                </div>
+
+                <div class="kanban-board animate-fade-in">
+                    <!-- Applied -->
+                    <div class="kanban-column bg-applied">
+                        <div class="column-header">
+                            <span class="column-title">Applied (4)</span>
+                            <i class="fa-solid fa-ellipsis" style="color: var(--text-muted); cursor: pointer;"></i>
+                        </div>
+
+                        <div class="candidate-card">
+                            <div style="display: flex; align-items: start;">
+                                <div>
+                                    <div class="c-name">Alex Smith</div>
+                                    <div class="c-role">Frontend Dev</div>
+                                </div>
+                            </div>
+                            <div class="c-tags">
+                                <span class="c-tag">React</span>
+                                <span class="c-tag">3y Exp</span>
+                            </div>
+                        </div>
+
+                        <div class="candidate-card">
+                            <div style="display: flex; align-items: start;">
+                                <div>
+                                    <div class="c-name">Maria Garcia</div>
+                                    <div class="c-role">UX Designer</div>
+                                </div>
+                            </div>
+                            <div class="c-tags">
+                                <span class="c-tag">Figma</span>
+                                <span class="c-tag">Portfolio</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Screening -->
+                    <div class="kanban-column bg-screen">
+                        <div class="column-header">
+                            <span class="column-title">Screening (2)</span>
+                            <i class="fa-solid fa-ellipsis" style="color: var(--text-muted); cursor: pointer;"></i>
+                        </div>
+                        <div class="candidate-card">
+                            <div style="display: flex; align-items: start;">
+                                <div>
+                                    <div class="c-name">James Bond</div>
+                                    <div class="c-role">Security Analyst</div>
+                                </div>
+                            </div>
+                            <div class="c-tags">
+                                <span class="c-tag">CISSP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interview -->
+                    <div class="kanban-column bg-interview">
+                        <div class="column-header">
+                            <span class="column-title">Interview (3)</span>
+                            <i class="fa-solid fa-ellipsis" style="color: var(--text-muted); cursor: pointer;"></i>
+                        </div>
+                        <div class="candidate-card">
+                            <div style="display: flex; align-items: start;">
+                                <div>
+                                    <div class="c-name">Sarah Connor</div>
+                                    <div class="c-role">Product Manager</div>
+                                </div>
+                                <div class="c-rating"><i class="fa-solid fa-star"></i> 4.5</div>
+                            </div>
+                            <div class="c-tags">
+                                <span class="c-tag">Agile</span>
+                                <span class="c-tag">Jira</span>
+                            </div>
+                            <div style="margin-top: 8px; font-size: 0.75rem; color: var(--text-muted);">
+                                <i class="fa-regular fa-clock"></i> Tomorrow, 10:00 AM
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Offer -->
+                    <div class="kanban-column bg-offer">
+                        <div class="column-header">
+                            <span class="column-title">Offer Sent (1)</span>
+                            <i class="fa-solid fa-ellipsis" style="color: var(--text-muted); cursor: pointer;"></i>
+                        </div>
+                        <div class="candidate-card" style="border-left: 3px solid #8b5cf6;">
+                            <div style="display: flex; align-items: start;">
+                                <div>
+                                    <div class="c-name">Robert Downey</div>
+                                    <div class="c-role">CTO</div>
+                                </div>
+                            </div>
+                            <div style="margin-top: 8px; font-size: 0.75rem; color: #8b5cf6; font-weight: 500;">
+                                Awaiting response
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hired -->
+                    <div class="kanban-column bg-hired">
+                        <div class="column-header">
+                            <span class="column-title">Hired (2)</span>
+                            <i class="fa-solid fa-ellipsis" style="color: var(--text-muted); cursor: pointer;"></i>
+                        </div>
+                        <div class="candidate-card" style="opacity: 0.7;">
+                            <div style="display: flex; align-items: start;">
+                                <div>
+                                    <div class="c-name">Natasha R.</div>
+                                    <div class="c-role">HR Specialist</div>
+                                </div>
+                            </div>
+                            <div style="margin-top: 8px; font-size: 0.75rem; color: #10b981; font-weight: 500;">
+                                <i class="fa-solid fa-check"></i> Offer Accepted
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Simple drag and drop simulation (visual only)
+        const cards = document.querySelectorAll('.candidate-card');
+        const columns = document.querySelectorAll('.kanban-column');
+
+        cards.forEach(card => {
+            card.addEventListener('dragstart', () => {
+                card.classList.add('dragging');
+            });
+            card.addEventListener('dragend', () => {
+                card.classList.remove('dragging');
+            });
+        });
+
+        columns.forEach(column => {
+            column.addEventListener('dragover', e => {
+                e.preventDefault();
+                const afterElement = getDragAfterElement(column, e.clientY);
+                const draggable = document.querySelector('.dragging');
+                if (afterElement == null) {
+                    column.appendChild(draggable);
+                } else {
+                    column.insertBefore(draggable, afterElement);
+                }
+            });
+        });
+
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.candidate-card:not(.dragging)')];
+
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+    </script>
+</body>
+
+</html>

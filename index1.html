@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mockup Directory - Enterprise App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .directory-container {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .directory-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .directory-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            color: var(--primary-main);
+            font-weight: 700;
+        }
+
+        .section-title {
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .page-card {
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2e8f0;
+        }
+
+        .page-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-main);
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-body);
+            color: var(--primary-main);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .title {
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: auto;
+            align-self: flex-start;
+            margin-top: 12px;
+        }
+
+        .status-todo {
+            background: var(--bg-body);
+            color: var(--text-muted);
+        }
+
+        .status-done {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="directory-container">
+        <div class="directory-header">
+            <h1>Enterprise System Mockups</h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">High-fidelity interactive prototypes for key
+                application flows</p>
+        </div>
+
+        <div class="section-title">1. Public Facing Pages</div>
+        <div class="page-grid">
+            <a href="application-portal.html" class="page-card">
+                <div class="icon-box"><i class="fa-solid fa-briefcase"></i></div>
+                <div class="title">Application Portal</div>
+                <div class="desc">For candidates to submit CVs and data</div>
+                <span class="status-pill status-done">Ready</span>
+            </a>
+        </div>
+
+        <div class="section-title">2. Employee Self-Service</div>
+        <div class="page-grid">
+            <a href="employee-dashboard.html" class="page-card">
+                <div class="icon-box"><i class="fa-solid fa-user-check"></i></div>
+                <div class="title">Personal Dashboard</div>
+                <div class="desc">Personal tasks, metrics, and quick actions</div>
+                <span class="status-pill status-done">Ready</span>
+            </a>
+            <a href="request-center.html" class="page-card">
+                <div class="icon-box"><i class="fa-solid fa-paper-plane"></i></div>
+                <div class="title">Request Center</div>
+                <div class="desc">Trigger new workflows like leave or expenses</div>
+                <span class="status-pill status-done">Ready</span>
+            </a>
+            <a href="my-requests.html" class="page-card">
+                <div class="icon-box"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <div class="title">My Requests</div>
+                <div class="desc">Live tracking of submitted requests</div>
+                <span class="status-pill status-done">Ready</span>
+            </a>
+        </div>
+
+        <div class="section-title">3. Management & Specialist</div>
+        <div class="page-grid">
+            <a href="approval-center.html" class="page-card">
+                <div class="icon-box"><i class="fa-solid fa-stamp"></i></div>
+                <div class="title">Approval Center</div>
+                <div class="desc">Inbox for managers/RH/Finance to approve requests</div>
+                <span class="status-pill status-done">Ready</span>
+            </a>
+            <a href="recruitment-pipeline.html" class="page-card">
+                <div class="icon-box"><i class="fa-solid fa-people-group"></i></div>
+                <div class="title">Recruitment Pipeline</div>
+                <div class="desc">Screen candidates and manage hiring flow</div>
+                <span class="status-pill status-done">Ready</span>
+            </a>
+            <a href="team-performance.html" class="page-card">
+                <div class="icon-box"><i class="fa-solid fa-chart-line"></i></div>
+                <div class="title">Team Performance</div>
+                <div class="desc">Monitor efficiency and delegate tasks</div>
+                <span class="status-pill status-done">Ready</span>
+            </a>
+            <a href="financial-oversight.html" class="page-card">
+                <div class="icon-box"><i class="fa-solid fa-coins"></i></div>
+                <div class="title">Financial Oversight</div>
+                <div class="desc">Validate expenses and monitor budgets</div>
+                <span class="status-pill status-done">Ready</span>
+            </a>
+        </div>
+
+        <div class="section-title">4. Strategic & Monitoring</div>
+        <div class="page-grid">
+            <a href="corporate-health.html" class="page-card">
+                <div class="icon-box"><i class="fa-solid fa-heart-pulse"></i></div>
+                <div class="title">Corporate Health</div>
+                <div class="desc">Aggregated data visualization (Tableau de Bord)</div>
+                <span class="status-pill status-done">Ready</span>
+            </a>
+            <a href="ai-studio.html" class="page-card">
+                <div class="icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div class="title">AI Optimization Studio</div>
+                <div class="desc">AI suggestions and historical trends</div>
+                <span class="status-pill status-done">Ready</span>
+            </a>
+        </div>
+
+        <div class="section-title">5. Admin & Configuration</div>
+        <div class="page-grid">
+            <a href="workflow-builder.html" class="page-card">
+                <div class="icon-box"><i class="fa-solid fa-diagram-project"></i></div>
+                <div class="title">Workflow Builder</div>
+                <div class="desc">Design steps and logic for processes</div>
+                <span class="status-pill status-done">Ready</span>
+            </a>
+            <a href="user-management.html" class="page-card">
+                <div class="icon-box"><i class="fa-solid fa-users-gear"></i></div>
+                <div class="title">User Management</div>
+                <div class="desc">Manage users, roles and permissions</div>
+                <span class="status-pill status-done">Ready</span>
+            </a>
+            <a href="audit-logs.html" class="page-card">
+                <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="title">Audit Logs</div>
+                <div class="desc">compliance trails and activity logs</div>
+                <span class="status-pill status-done">Ready</span>
+            </a>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Health - Enterprise App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .health-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .health-card {
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .health-score {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 16px 0;
+            line-height: 1;
+        }
+
+        .score-good {
+            color: var(--success);
+        }
+
+        .score-warn {
+            color: var(--warning);
+        }
+
+        .score-bad {
+            color: var(--danger);
+        }
+
+        .map-placeholder {
+            background: #f1f5f9;
+            border-radius: var(--radius-md);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            position: relative;
+            border: 2px dashed #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search kpi...">
+                </div>
+                <div class="user-profile">
+                    <div class="avatar" style="background: #0f172a; color: white;">CEO</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Corporate Health</h1>
+                        <p class="page-subtitle">Organizational Overview & Key Performance Indicators</p>
+                    </div>
+                    <div style="font-size: 0.9rem; color: var(--text-muted);">Last updated: Today, 09:00 AM</div>
+                </div>
+
+                <div class="grid-4 animate-fade-in" style="margin-bottom: 32px;">
+                    <div class="card stat-card">
+                        <div class="stat-header">
+                            <div class="stat-value">1,240</div>
+                            <div class="stat-icon"
+                                style="background: var(--primary-surface); color: var(--primary-main);">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="stat-label">Total Headcount</div>
+                        <div class="stat-trend trend-up"><i class="fa-solid fa-arrow-up"></i> +12 this month</div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-header">
+                            <div class="stat-value">94%</div>
+                            <div class="stat-icon" style="background: var(--success-bg); color: var(--success);">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                        </div>
+                        <div class="stat-label">Retention Rate</div>
+                        <div class="stat-trend trend-up"><i class="fa-solid fa-minus"></i> Stable</div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-header">
+                            <div class="stat-value">42</div>
+                            <div class="stat-icon" style="background: #ede9fe; color: #8b5cf6;">
+                                <i class="fa-solid fa-face-smile"></i>
+                            </div>
+                        </div>
+                        <div class="stat-label">eNPS Score</div>
+                        <div class="stat-trend trend-up"><i class="fa-solid fa-arrow-up"></i> +3 vs Q3</div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-header">
+                            <div class="stat-value">$12.5M</div>
+                            <div class="stat-icon" style="background: var(--warning-bg); color: var(--warning);">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="stat-label">Annual Revenue Run-rate</div>
+                    </div>
+                </div>
+
+                <div class="health-grid animate-fade-in">
+                    <div class="health-card">
+                        <h3>Employee Sentiment</h3>
+                        <div class="health-score score-good">8.2<span
+                                style="font-size: 1.5rem; color: var(--text-muted); font-weight: 400;">/10</span></div>
+                        <div style="font-size: 0.9rem; color: var(--text-muted);">
+                            Based on weekly pulse surveys. Highest satisfaction in Engineering, lowest in Customer
+                            Support.
+                        </div>
+                        <div class="progress-bar" style="width: 100%; margin-top: 16px;">
+                            <div class="progress-fill" style="width: 82%; background: var(--success);"></div>
+                        </div>
+                    </div>
+
+                    <div class="health-card">
+                        <h3>Compliance Score</h3>
+                        <div class="health-score score-warn">76%</div>
+                        <div style="font-size: 0.9rem; color: var(--text-muted);">
+                            Action required: 24 employees have not completed mandatory security training.
+                        </div>
+                        <div class="progress-bar" style="width: 100%; margin-top: 16px;">
+                            <div class="progress-fill" style="width: 76%; background: var(--warning);"></div>
+                        </div>
+                    </div>
+
+                    <div class="health-card">
+                        <h3>System Uptime</h3>
+                        <div class="health-score score-good">99.99%</div>
+                        <div style="font-size: 0.9rem; color: var(--text-muted);">
+                            All systems operational. Scheduled maintenance on Sunday 2:00 AM.
+                        </div>
+                        <div class="progress-bar" style="width: 100%; margin-top: 16px;">
+                            <div class="progress-fill" style="width: 99.9%; background: var(--success);"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-fade-in">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 24px;">
+                        <h3>Global Presence</h3>
+                        <div style="display: flex; gap: 12px;">
+                            <span class="status-badge"
+                                style="background: var(--bg-body); color: var(--text-main);">North America</span>
+                            <span class="status-badge"
+                                style="background: var(--bg-body); color: var(--text-main);">Europe</span>
+                            <span class="status-badge"
+                                style="background: var(--bg-body); color: var(--text-main);">Asia</span>
+                        </div>
+                    </div>
+                    <div class="map-placeholder">
+                        <i class="fa-solid fa-map-location-dot" style="font-size: 3rem; margin-right: 16px;"></i>
+                        [Interactive World Map Visualization]
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

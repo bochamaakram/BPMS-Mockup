@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflow Builder - Enterprise App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .workflow-editor {
+            display: grid;
+            grid-template-columns: 240px 1fr 300px;
+            height: calc(100vh - 120px);
+            background: #fff;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .we-sidebar {
+            background: #f8fafc;
+            border-right: 1px solid #e2e8f0;
+            padding: 16px;
+        }
+
+        .we-canvas {
+            background:
+                radial-gradient(circle, #e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+            position: relative;
+            overflow: auto;
+            padding: 40px;
+        }
+
+        .we-props {
+            background: #f8fafc;
+            border-left: 1px solid #e2e8f0;
+            padding: 16px;
+        }
+
+        .node-palette-item {
+            background: white;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            cursor: grab;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .node-palette-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .canvas-node {
+            position: absolute;
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 16px;
+            width: 200px;
+            box-shadow: var(--shadow-md);
+            cursor: move;
+        }
+
+        .canvas-node.selected {
+            border-color: var(--primary-main);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+
+        .connector-line {
+            position: absolute;
+            background: #cbd5e1;
+            height: 2px;
+            z-index: 0;
+            transform-origin: 0 50%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div style="font-weight: 600; font-size: 1.1rem; flex: 1;">Workflow Designer: Expense Processing v2
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn btn-secondary">Discard Changes</button>
+                    <button class="btn btn-primary"><i class="fa-solid fa-save"></i> Save & Publish</button>
+                </div>
+            </header>
+
+            <div class="page-content" style="height: 100vh; overflow: hidden; padding-bottom: 0;">
+                <div class="workflow-editor animate-fade-in">
+                    <!-- Toolbox -->
+                    <div class="we-sidebar">
+                        <h4 style="margin-bottom: 16px; font-size: 0.85rem; text-transform: uppercase;">Elements</h4>
+
+                        <div class="node-palette-item">
+                            <i class="fa-solid fa-play" style="color: var(--success);"></i> Start Event
+                        </div>
+                        <div class="node-palette-item">
+                            <i class="fa-solid fa-user-check" style="color: var(--primary-main);"></i> User Approval
+                        </div>
+                        <div class="node-palette-item">
+                            <i class="fa-solid fa-robot" style="color: var(--accent-main);"></i> AI Analysis
+                        </div>
+                        <div class="node-palette-item">
+                            <i class="fa-solid fa-envelope" style="color: var(--warning);"></i> Send Email
+                        </div>
+                        <div class="node-palette-item">
+                            <i class="fa-solid fa-flag-checkered" style="color: var(--danger);"></i> End Event
+                        </div>
+                    </div>
+
+                    <!-- Canvas -->
+                    <div class="we-canvas">
+                        <!-- Simulated SVG Connections -->
+                        <div class="connector-line" style="top: 135px; left: 280px; width: 100px;"></div>
+                        <div class="connector-line" style="top: 135px; left: 580px; width: 100px;"></div>
+
+                        <!-- Nodes -->
+                        <div class="canvas-node" style="top: 100px; left: 80px;">
+                            <div
+                                style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem;">
+                                <i class="fa-solid fa-play" style="color: var(--success);"></i> Submit Request
+                            </div>
+                        </div>
+
+                        <div class="canvas-node selected" style="top: 100px; left: 380px;">
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                                <div
+                                    style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem;">
+                                    <i class="fa-solid fa-user-check" style="color: var(--primary-main);"></i> Manager
+                                    Approval
+                                </div>
+                                <i class="fa-solid fa-gear" style="font-size: 0.8rem; color: var(--text-muted);"></i>
+                            </div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Assignee: ${initiator.manager}
+                            </div>
+                        </div>
+
+                        <div class="canvas-node" style="top: 100px; left: 680px;">
+                            <div
+                                style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem;">
+                                <i class="fa-solid fa-flag-checkered" style="color: var(--danger);"></i> Process Payment
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Properties -->
+                    <div class="we-props">
+                        <h4 style="margin-bottom: 16px; font-size: 0.85rem; text-transform: uppercase;">Node Properties
+                        </h4>
+
+                        <div style="margin-bottom: 16px;">
+                            <label class="form-label" style="font-size: 0.85rem;">Step Name</label>
+                            <input type="text" class="search-input" value="Manager Approval"
+                                style="font-size: 0.9rem; padding: 8px;">
+                        </div>
+
+                        <div style="margin-bottom: 16px;">
+                            <label class="form-label" style="font-size: 0.85rem;">Assignee Type</label>
+                            <select class="search-input" style="font-size: 0.9rem; padding: 8px;">
+                                <option>Relational (Manager)</option>
+                                <option>Specific User</option>
+                                <option>Specific Role (e.g. Finance)</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-bottom: 16px;">
+                            <label class="form-label" style="font-size: 0.85rem;">Timeout (Hours)</label>
+                            <input type="number" class="search-input" value="48"
+                                style="font-size: 0.9rem; padding: 8px;">
+                        </div>
+
+                        <div style="margin-bottom: 16px;">
+                            <label class="form-label" style="font-size: 0.85rem;">Validations</label>
+                            <div
+                                style="background: white; padding: 8px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.85rem;">
+                                <div style="display: flex; gap: 8px; align-items: center;">
+                                    <input type="checkbox" checked> <span>Require Comments on Reject</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

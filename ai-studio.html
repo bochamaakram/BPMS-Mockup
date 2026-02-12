@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Studio - Enterprise App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* AI Studio Specific layout */
+        .ai-layout {
+            display: flex;
+            gap: 24px;
+            height: calc(100vh - 140px);
+            /* Adjust based on header/padding */
+        }
+
+        /* Actions Menu (Left Panel) */
+        .actions-panel {
+            width: 300px;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .actions-header {
+            padding: 20px;
+            border-bottom: 1px solid #f1f5f9;
+            background: #f8fafc;
+        }
+
+        .actions-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .actions-list {
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .action-btn:hover {
+            border-color: var(--accent-main);
+            background: rgba(139, 92, 246, 0.05);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .action-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--bg-body);
+            color: var(--accent-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .action-info {
+            flex: 1;
+        }
+
+        .action-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .action-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Chat Interface (Right Panel) */
+        .chat-panel {
+            flex: 1;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chat-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            z-index: 2;
+        }
+
+        .ai-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            background: var(--bg-body);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            display: flex;
+            gap: 16px;
+            max-width: 80%;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message.ai {
+            align-self: flex-start;
+        }
+
+        .msg-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: white;
+        }
+
+        .msg-avatar.ai {
+            background: linear-gradient(135deg, var(--accent-main), #7c3aed);
+        }
+
+        .msg-avatar.user {
+            background: var(--primary-main);
+        }
+
+        .msg-bubble {
+            background: white;
+            padding: 16px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            line-height: 1.5;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .message.user .msg-bubble {
+            background: var(--primary-main);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.ai .msg-bubble {
+            border-top-left-radius: 4px;
+            color: var(--text-main);
+        }
+
+        .data-attachment {
+            margin-top: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 0.85rem;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-row:last-child {
+            border-bottom: none;
+        }
+
+        .chat-input-area {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .input-wrapper {
+            position: relative;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 4px;
+            transition: all 0.2s;
+        }
+
+        .input-wrapper:focus-within {
+            background: white;
+            border-color: var(--accent-main);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .chat-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            resize: none;
+            height: 48px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .input-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8px 8px 8px;
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-icon:hover {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .send-btn {
+            background: var(--accent-main);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .send-btn:hover {
+            background: var(--accent-hover);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search insights...">
+                </div>
+                <div class="user-profile">
+                    <div class="avatar" style="background: var(--accent-main); color: white;">IA</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="page-header" style="margin-bottom: 16px;">
+                    <div>
+                        <h1 class="page-title">AI Optimization Studio</h1>
+                        <p class="page-subtitle">Interactive AI Assistant & Automation Hub</p>
+                    </div>
+                </div>
+
+                <div class="ai-layout animate-fade-in">
+                    <!-- Actions Menu (Left) -->
+                    <div class="actions-panel">
+                        <div class="actions-header">
+                            <div class="actions-title">Quick Actions</div>
+                        </div>
+                        <div class="actions-list">
+                            <div class="action-btn">
+                                <div class="action-icon"
+                                    style="background: rgba(16, 185, 129, 0.1); color: var(--success);">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+                                <div class="action-info">
+                                    <div class="action-name">Analyze Trends</div>
+                                    <div class="action-desc">Identify Q4 anomalies</div>
+                                </div>
+                            </div>
+                            <div class="action-btn">
+                                <div class="action-icon"
+                                    style="background: rgba(59, 130, 246, 0.1); color: var(--primary-main);">
+                                    <i class="fa-solid fa-list-check"></i>
+                                </div>
+                                <div class="action-info">
+                                    <div class="action-name">Generate Tasks</div>
+                                    <div class="action-desc">Create tasks from data</div>
+                                </div>
+                            </div>
+                            <div class="action-btn">
+                                <div class="action-icon"
+                                    style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">
+                                    <i class="fa-solid fa-note-sticky"></i>
+                                </div>
+                                <div class="action-info">
+                                    <div class="action-name">Draft Notes</div>
+                                    <div class="action-desc">Summarize recent logs</div>
+                                </div>
+                            </div>
+                            <div class="action-btn">
+                                <div class="action-icon"
+                                    style="background: rgba(239, 68, 68, 0.1); color: var(--danger);">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div class="action-info">
+                                    <div class="action-name">Security Scan</div>
+                                    <div class="action-desc">Check for vulnerabilities</div>
+                                </div>
+                            </div>
+                            <div class="action-btn">
+                                <div class="action-icon">
+                                    <i class="fa-solid fa-envelope-open-text"></i>
+                                </div>
+                                <div class="action-info">
+                                    <div class="action-name">Draft Emails</div>
+                                    <div class="action-desc">Prepare team updates</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Interface (Right) -->
+                    <div class="chat-panel">
+                        <div class="chat-header">
+                            <div class="ai-status">
+                                <div class="status-dot"></div>
+                                Cortex AI Online
+                            </div>
+                            <div>
+                                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;"><i
+                                        class="fa-solid fa-rotate-right"></i> Reset Context</button>
+                            </div>
+                        </div>
+
+                        <div class="chat-messages">
+                            <!-- AI Greeting -->
+                            <div class="message ai">
+                                <div class="msg-avatar ai"><i class="fa-solid fa-robot"></i></div>
+                                <div class="msg-bubble">
+                                    Hello! I'm connected to the organization's data lake. I can help you fetch real-time
+                                    metrics, generate reports, or automate workflows.<br><br>
+                                    <strong>Try asking:</strong> "What is the current burn rate for the Engineering
+                                    department?"
+                                </div>
+                            </div>
+
+                            <!-- User Query -->
+                            <div class="message user">
+                                <div class="msg-avatar user">ME</div>
+                                <div class="msg-bubble">
+                                    Show me the breakdown of pending expense requests over $500.
+                                </div>
+                            </div>
+
+                            <!-- AI Response with Data -->
+                            <div class="message ai">
+                                <div class="msg-avatar ai"><i class="fa-solid fa-robot"></i></div>
+                                <div class="msg-bubble">
+                                    I found <strong>12 pending requests</strong> exceeding $500. Here are the top 3
+                                    items requiring immediate attention:
+
+                                    <div class="data-attachment">
+                                        <div class="data-row">
+                                            <span style="color: var(--text-muted);">Marketing Ad Spend</span>
+                                            <span style="font-weight: 600;">$45,000</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span style="color: var(--text-muted);">Server Upgrades (Eng)</span>
+                                            <span style="font-weight: 600;">$12,500</span>
+                                        </div>
+                                        <div class="data-row">
+                                            <span style="color: var(--text-muted);">Team Offsite (HR)</span>
+                                            <span style="font-weight: 600;">$8,200</span>
+                                        </div>
+                                    </div>
+                                    <br>
+                                    Would you like me to flag these for the CFO?
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-input-area">
+                            <div class="input-wrapper">
+                                <textarea class="chat-input" placeholder="Type your message..."></textarea>
+                                <div class="input-actions">
+                                    <div style="display: flex; gap: 8px;">
+                                        <div class="btn-icon" title="Attach File"><i class="fa-solid fa-paperclip"></i>
+                                        </div>
+                                        <div class="btn-icon" title="Voice Input"><i class="fa-solid fa-microphone"></i>
+                                        </div>
+                                    </div>
+                                    <button class="send-btn">
+                                        Send <i class="fa-solid fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
