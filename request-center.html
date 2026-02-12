@@ -4,167 +4,210 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Request Center - Enterprise App</title>
+    <title>Job In Tech — Request Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <script src="tailwind-config.js"></script>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        .request-category {
-            margin-bottom: 40px;
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif
         }
 
-        .request-btn {
-            background: white;
-            padding: 24px;
-            border-radius: var(--radius-lg);
-            border: 1px solid rgba(0, 0, 0, 0.05);
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            transition: all 0.2s;
-            cursor: pointer;
-            box-shadow: var(--shadow-sm);
+        .glass {
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(20px)
         }
 
-        .request-btn:hover {
+        .transition-smooth {
+            transition: all .3s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        .nav-active {
+            position: relative
+        }
+
+        .nav-active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 60%;
+            background: linear-gradient(180deg, #10B981, #34D399);
+            border-radius: 0 4px 4px 0
+        }
+
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card-hover:hover {
             transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-            border-color: var(--accent-main);
-        }
-
-        .req-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: var(--radius-md);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-            color: white;
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.05);
         }
     </style>
 </head>
 
-<body>
+<body class="bg-surface-50 font-sans antialiased h-screen overflow-hidden flex">
+    <aside class="bg-white w-[260px] flex flex-col flex-shrink-0 border-r border-surface-200">
+        <div class="px-6 pt-7 pb-8">
+            <img src="logo_synchro_1770648921387.png" alt="Synchro Logo" class="h-12">
+        </div>
+        <nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mb-3">Main</p>
+            <a href="employee-dashboard.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-house w-5 text-center text-xs"></i>Dashboard</a>
+            <a href="my-requests.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-paper-plane w-5 text-center text-xs"></i>Submit Request</a>
+            <a href="request-center.html"
+                class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-50 text-brand-600 font-medium text-sm transition-smooth"><i
+                    class="fa-solid fa-arrows-spin w-5 text-center text-xs"></i>Request Center</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">HR &
+                Recruitment</p>
+            <a href="recruitment-pipeline.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-user-plus w-5 text-center text-xs"></i>Recruitment</a>
+            <a href="corporate-health.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-calendar-check w-5 text-center text-xs"></i>Leave Management</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Management &
+                Finance
+            </p>
+            <a href="approval-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-clipboard-check w-5 text-center text-xs"></i>Approvals</a>
+            <a href="workflow-builder.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-diagram-project w-5 text-center text-xs"></i>Workflows</a>
+            <a href="financial-oversight.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-receipt w-5 text-center text-xs"></i>Expense Validation</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Reports</p>
+            <a href="team-performance.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-chart-line w-5 text-center text-xs"></i>Performance</a>
+            <a href="ai-studio.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-wand-magic-sparkles w-5 text-center text-xs"></i>AI Studio</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Admin</p>
+            <a href="audit-logs.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-shield-halved w-5 text-center text-xs"></i>Audit Logs</a>
+            <a href="user-management.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-users-gear w-5 text-center text-xs"></i>User Management</a>
+        </nav>
+    </aside>
 
-    <div class="app-container">
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <header class="top-header">
-                <div class="header-search">
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="text" class="search-input" placeholder="Find a service...">
-                </div>
-                <div class="user-profile">
-                    <div class="avatar">AJ</div>
-                </div>
-            </header>
-
-            <div class="page-content">
-                <div class="page-header">
-                    <div>
-                        <h1 class="page-title">Request Center</h1>
-                        <p class="page-subtitle">What do you need help with today?</p>
-                    </div>
-                </div>
-
-                <div class="request-category animate-fade-in" style="animation-delay: 0s;">
-                    <h3 style="margin-bottom: 20px; font-size: 1.1rem; color: var(--text-muted);">Common Requests</h3>
-                    <div class="grid-3">
-                        <div class="request-btn">
-                            <div class="req-icon" style="background: var(--success-icon);">
-                                <i class="fa-solid fa-umbrella-beach"></i>
-                            </div>
-                            <div>
-                                <h4 style="margin: 0; font-size: 1rem;">Leave Request</h4>
-                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Vacation, Sick
-                                    Leave</p>
-                            </div>
-                        </div>
-
-                        <div class="request-btn">
-                            <div class="req-icon" style="background: var(--warning-icon);">
-                                <i class="fa-solid fa-file-invoice-dollar"></i>
-                            </div>
-                            <div>
-                                <h4 style="margin: 0; font-size: 1rem;">Expense Claim</h4>
-                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Travel, Meals,
-                                    Office</p>
-                            </div>
-                        </div>
-
-                        <div class="request-btn">
-                            <div class="req-icon" style="background: var(--info);">
-                                <i class="fa-solid fa-laptop-medical"></i>
-                            </div>
-                            <div>
-                                <h4 style="margin: 0; font-size: 1rem;">IT Support</h4>
-                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Hardware,
-                                    Software Access</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="request-category animate-fade-in" style="animation-delay: 0.1s;">
-                    <h3 style="margin-bottom: 20px; font-size: 1.1rem; color: var(--text-muted);">HR & Payroll</h3>
-                    <div class="grid-3">
-                        <div class="request-btn">
-                            <div class="req-icon" style="background: var(--primary-main);">
-                                <i class="fa-solid fa-id-card"></i>
-                            </div>
-                            <div>
-                                <h4 style="margin: 0; font-size: 1rem;">Update Profile</h4>
-                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Address, Bank
-                                    Details</p>
-                            </div>
-                        </div>
-
-                        <div class="request-btn">
-                            <div class="req-icon" style="background: var(--primary-main);">
-                                <i class="fa-solid fa-file-contract"></i>
-                            </div>
-                            <div>
-                                <h4 style="margin: 0; font-size: 1rem;">Document Request</h4>
-                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Payslips,
-                                    Employment Proof</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="request-category animate-fade-in" style="animation-delay: 0.2s;">
-                    <h3 style="margin-bottom: 20px; font-size: 1.1rem; color: var(--text-muted);">Office & Admin</h3>
-                    <div class="grid-3">
-                        <div class="request-btn">
-                            <div class="req-icon" style="background: var(--text-secondary);">
-                                <i class="fa-solid fa-chair"></i>
-                            </div>
-                            <div>
-                                <h4 style="margin: 0; font-size: 1rem;">Desk Booking</h4>
-                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Reserve a
-                                    workspace</p>
-                            </div>
-                        </div>
-
-                        <div class="request-btn">
-                            <div class="req-icon" style="background: var(--text-secondary);">
-                                <i class="fa-solid fa-car"></i>
-                            </div>
-                            <div>
-                                <h4 style="margin: 0; font-size: 1rem;">Parking Spot</h4>
-                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Request
-                                    visitor parking</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header
+            class="glass h-16 border-b border-surface-200/60 flex items-center justify-between px-6 z-10 flex-shrink-0">
+            <div>
+                <h2 class="text-xl font-bold text-surface-900">Request Center</h2>
+                <p class="text-sm text-surface-500">What do you need help with today?</p>
             </div>
-        </main>
-    </div>
+            <div class="flex items-center gap-4">
+                 <button class="relative p-2 rounded-xl hover:bg-surface-100 transition-smooth cursor-pointer group">
+                    <i class="fa-solid fa-bell text-surface-500 group-hover:text-surface-700 text-sm"></i>
+                    <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-accent-500 rounded-full"></span>
+                </button>
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-white text-xs font-bold shadow-md cursor-pointer">
+                    AJ
+                </div>
+            </div>
+        </header>
 
-    <script src="script.js"></script>
+        <div class="flex-1 overflow-y-auto px-6 py-6 space-y-8">
+            
+            <!-- Section: Common Requests -->
+            <section>
+                <h3 class="text-xs font-bold text-surface-400 uppercase tracking-wider mb-4">Common Requests</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Leave Request -->
+                    <div class="card-hover bg-white rounded-2xl p-6 border border-surface-200 cursor-pointer shadow-sm group">
+                        <div class="w-12 h-12 rounded-xl bg-success-50 text-success-600 flex items-center justify-center mb-4 group-hover:bg-success-100 transition-smooth">
+                            <i class="fa-solid fa-umbrella-beach text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-surface-900 mb-1">Leave Request</h4>
+                        <p class="text-sm text-surface-500">Vacation, Sick Leave</p>
+                    </div>
+
+                    <!-- Expense Claim -->
+                     <div class="card-hover bg-white rounded-2xl p-6 border border-surface-200 cursor-pointer shadow-sm group">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center mb-4 group-hover:bg-amber-100 transition-smooth">
+                            <i class="fa-solid fa-file-invoice-dollar text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-surface-900 mb-1">Expense Claim</h4>
+                        <p class="text-sm text-surface-500">Travel, Meals, Office</p>
+                    </div>
+
+                    <!-- IT Support -->
+                     <div class="card-hover bg-white rounded-2xl p-6 border border-surface-200 cursor-pointer shadow-sm group">
+                        <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4 group-hover:bg-brand-100 transition-smooth">
+                            <i class="fa-solid fa-laptop text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-surface-900 mb-1">IT Support</h4>
+                        <p class="text-sm text-surface-500">Hardware, Software Access</p>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Section: HR & Payroll -->
+            <section>
+                <h3 class="text-xs font-bold text-surface-400 uppercase tracking-wider mb-4">HR & Payroll</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Update Profile -->
+                    <div class="card-hover bg-white rounded-2xl p-6 border border-surface-200 cursor-pointer shadow-sm group">
+                        <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4 group-hover:bg-brand-100 transition-smooth">
+                            <i class="fa-solid fa-id-card text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-surface-900 mb-1">Update Profile</h4>
+                        <p class="text-sm text-surface-500">Address, Bank Details</p>
+                    </div>
+
+                    <!-- Document Request -->
+                     <div class="card-hover bg-white rounded-2xl p-6 border border-surface-200 cursor-pointer shadow-sm group">
+                        <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4 group-hover:bg-brand-100 transition-smooth">
+                            <i class="fa-solid fa-file-lines text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-surface-900 mb-1">Document Request</h4>
+                        <p class="text-sm text-surface-500">Payslips, Employment Proof</p>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Section: Office & Admin -->
+            <section>
+                <h3 class="text-xs font-bold text-surface-400 uppercase tracking-wider mb-4">Office & Admin</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Desk Booking -->
+                    <div class="card-hover bg-white rounded-2xl p-6 border border-surface-200 cursor-pointer shadow-sm group">
+                        <div class="w-12 h-12 rounded-xl bg-surface-100 text-surface-600 flex items-center justify-center mb-4 group-hover:bg-surface-200 transition-smooth">
+                            <i class="fa-solid fa-chair text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-surface-900 mb-1">Desk Booking</h4>
+                        <p class="text-sm text-surface-500">Reserve a workspace</p>
+                    </div>
+
+                    <!-- Parking Spot -->
+                     <div class="card-hover bg-white rounded-2xl p-6 border border-surface-200 cursor-pointer shadow-sm group">
+                        <div class="w-12 h-12 rounded-xl bg-surface-100 text-surface-600 flex items-center justify-center mb-4 group-hover:bg-surface-200 transition-smooth">
+                            <i class="fa-solid fa-car text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-surface-900 mb-1">Parking Spot</h4>
+                        <p class="text-sm text-surface-500">Request visitor parking</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
 </body>
 
 </html>

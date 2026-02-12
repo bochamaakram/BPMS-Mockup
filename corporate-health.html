@@ -4,193 +4,232 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Corporate Health - Enterprise App</title>
+    <title>Job In Tech — Leave Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <script src="tailwind-config.js"></script>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        .health-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin-bottom: 24px;
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif
         }
 
-        .health-card {
-            background: white;
-            padding: 24px;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-sm);
-            position: relative;
-            overflow: hidden;
-            border: 1px solid #e2e8f0;
+        .glass {
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(20px)
         }
 
-        .health-score {
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin: 16px 0;
-            line-height: 1;
+        .transition-smooth {
+            transition: all .3s cubic-bezier(.4, 0, .2, 1)
         }
 
-        .score-good {
-            color: var(--success);
+        .nav-active {
+            position: relative
         }
 
-        .score-warn {
-            color: var(--warning);
-        }
-
-        .score-bad {
-            color: var(--danger);
-        }
-
-        .map-placeholder {
-            background: #f1f5f9;
-            border-radius: var(--radius-md);
-            height: 400px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            font-size: 1.2rem;
-            position: relative;
-            border: 2px dashed #cbd5e1;
+        .nav-active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 60%;
+            background: linear-gradient(180deg, #10B981, #34D399);
+            border-radius: 0 4px 4px 0
         }
     </style>
 </head>
 
-<body>
+<body class="bg-surface-50 font-sans antialiased h-screen overflow-hidden flex">
+    <aside class="bg-white w-[260px] flex flex-col flex-shrink-0 border-r border-surface-200">
+        <div class="px-6 pt-7 pb-8">
+            <img src="logo_synchro_1770648921387.png" alt="Synchro Logo" class="h-12">
+        </div>
+        <nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mb-3">Main</p>
+            <a href="employee-dashboard.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-house w-5 text-center text-xs"></i>Dashboard</a>
+            <a href="my-requests.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-paper-plane w-5 text-center text-xs"></i>Submit Request</a>
+            <a href="request-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-arrows-spin w-5 text-center text-xs"></i>Request Center</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">HR &
+                Recruitment</p>
+            <a href="recruitment-pipeline.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-user-plus w-5 text-center text-xs"></i>Recruitment</a>
+            <a href="corporate-health.html"
+                class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-50 text-brand-600 font-medium text-sm transition-smooth"><i
+                    class="fa-solid fa-calendar-check w-5 text-center text-xs"></i>Leave Management</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Management &
+                Finance
+            </p>
+            <a href="approval-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-clipboard-check w-5 text-center text-xs"></i>Approvals</a>
+            <a href="workflow-builder.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-diagram-project w-5 text-center text-xs"></i>Workflows</a>
+            <a href="financial-oversight.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-receipt w-5 text-center text-xs"></i>Expense Validation</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Reports</p>
+            <a href="team-performance.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-chart-line w-5 text-center text-xs"></i>Performance</a>
+            <a href="ai-studio.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-wand-magic-sparkles w-5 text-center text-xs"></i>AI Studio</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Admin</p>
+            <a href="audit-logs.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-shield-halved w-5 text-center text-xs"></i>Audit Logs</a>
+            <a href="user-management.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-users-gear w-5 text-center text-xs"></i>User Management</a>
+        </nav>
+    </aside>
 
-    <div class="app-container">
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <header class="top-header">
-                <div class="header-search">
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="text" class="search-input" placeholder="Search kpi...">
-                </div>
-                <div class="user-profile">
-                    <div class="avatar" style="background: #0f172a; color: white;">CEO</div>
-                </div>
-            </header>
-
-            <div class="page-content">
-                <div class="page-header">
-                    <div>
-                        <h1 class="page-title">Corporate Health</h1>
-                        <p class="page-subtitle">Organizational Overview & Key Performance Indicators</p>
-                    </div>
-                    <div style="font-size: 0.9rem; color: var(--text-muted);">Last updated: Today, 09:00 AM</div>
-                </div>
-
-                <div class="grid-4 animate-fade-in" style="margin-bottom: 32px;">
-                    <div class="card stat-card">
-                        <div class="stat-header">
-                            <div class="stat-value">1,240</div>
-                            <div class="stat-icon"
-                                style="background: var(--primary-surface); color: var(--primary-main);">
-                                <i class="fa-solid fa-users"></i>
-                            </div>
-                        </div>
-                        <div class="stat-label">Total Headcount</div>
-                        <div class="stat-trend trend-up"><i class="fa-solid fa-arrow-up"></i> +12 this month</div>
-                    </div>
-
-                    <div class="card stat-card">
-                        <div class="stat-header">
-                            <div class="stat-value">94%</div>
-                            <div class="stat-icon" style="background: var(--success-bg); color: var(--success);">
-                                <i class="fa-solid fa-user-shield"></i>
-                            </div>
-                        </div>
-                        <div class="stat-label">Retention Rate</div>
-                        <div class="stat-trend trend-up"><i class="fa-solid fa-minus"></i> Stable</div>
-                    </div>
-
-                    <div class="card stat-card">
-                        <div class="stat-header">
-                            <div class="stat-value">42</div>
-                            <div class="stat-icon" style="background: #ede9fe; color: #8b5cf6;">
-                                <i class="fa-solid fa-face-smile"></i>
-                            </div>
-                        </div>
-                        <div class="stat-label">eNPS Score</div>
-                        <div class="stat-trend trend-up"><i class="fa-solid fa-arrow-up"></i> +3 vs Q3</div>
-                    </div>
-
-                    <div class="card stat-card">
-                        <div class="stat-header">
-                            <div class="stat-value">$12.5M</div>
-                            <div class="stat-icon" style="background: var(--warning-bg); color: var(--warning);">
-                                <i class="fa-solid fa-chart-line"></i>
-                            </div>
-                        </div>
-                        <div class="stat-label">Annual Revenue Run-rate</div>
-                    </div>
-                </div>
-
-                <div class="health-grid animate-fade-in">
-                    <div class="health-card">
-                        <h3>Employee Sentiment</h3>
-                        <div class="health-score score-good">8.2<span
-                                style="font-size: 1.5rem; color: var(--text-muted); font-weight: 400;">/10</span></div>
-                        <div style="font-size: 0.9rem; color: var(--text-muted);">
-                            Based on weekly pulse surveys. Highest satisfaction in Engineering, lowest in Customer
-                            Support.
-                        </div>
-                        <div class="progress-bar" style="width: 100%; margin-top: 16px;">
-                            <div class="progress-fill" style="width: 82%; background: var(--success);"></div>
-                        </div>
-                    </div>
-
-                    <div class="health-card">
-                        <h3>Compliance Score</h3>
-                        <div class="health-score score-warn">76%</div>
-                        <div style="font-size: 0.9rem; color: var(--text-muted);">
-                            Action required: 24 employees have not completed mandatory security training.
-                        </div>
-                        <div class="progress-bar" style="width: 100%; margin-top: 16px;">
-                            <div class="progress-fill" style="width: 76%; background: var(--warning);"></div>
-                        </div>
-                    </div>
-
-                    <div class="health-card">
-                        <h3>System Uptime</h3>
-                        <div class="health-score score-good">99.99%</div>
-                        <div style="font-size: 0.9rem; color: var(--text-muted);">
-                            All systems operational. Scheduled maintenance on Sunday 2:00 AM.
-                        </div>
-                        <div class="progress-bar" style="width: 100%; margin-top: 16px;">
-                            <div class="progress-fill" style="width: 99.9%; background: var(--success);"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card animate-fade-in">
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 24px;">
-                        <h3>Global Presence</h3>
-                        <div style="display: flex; gap: 12px;">
-                            <span class="status-badge"
-                                style="background: var(--bg-body); color: var(--text-main);">North America</span>
-                            <span class="status-badge"
-                                style="background: var(--bg-body); color: var(--text-main);">Europe</span>
-                            <span class="status-badge"
-                                style="background: var(--bg-body); color: var(--text-main);">Asia</span>
-                        </div>
-                    </div>
-                    <div class="map-placeholder">
-                        <i class="fa-solid fa-map-location-dot" style="font-size: 3rem; margin-right: 16px;"></i>
-                        [Interactive World Map Visualization]
-                    </div>
-                </div>
-
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header
+            class="glass h-16 border-b border-surface-200/60 flex items-center justify-between px-6 z-10 flex-shrink-0">
+            <div>
+                <h2 class="text-lg font-bold text-surface-900">Leave Management</h2>
+                <p class="text-xs text-surface-500">HR · Validate Leave Requests</p>
             </div>
-        </main>
-    </div>
+            <button
+                class="bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-md transition-smooth cursor-pointer"><i
+                    class="fa-solid fa-plus text-xs mr-2"></i>Add Leave Policy</button>
+        </header>
 
-    <script src="script.js"></script>
+        <div class="flex-1 overflow-y-auto px-6 py-6">
+            <!-- Stats -->
+            <div class="grid grid-cols-4 gap-5 mb-8">
+                <div class="bg-white rounded-2xl p-5 border border-surface-200 shadow-sm">
+                    <p class="text-sm text-surface-500 mb-1">Total This Month</p>
+                    <h3 class="text-2xl font-bold text-surface-900 font-mono">18</h3>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-surface-200 shadow-sm">
+                    <p class="text-sm text-surface-500 mb-1">Pending Validation</p>
+                    <h3 class="text-2xl font-bold text-amber-500 font-mono">5</h3>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-surface-200 shadow-sm">
+                    <p class="text-sm text-surface-500 mb-1">Approved</p>
+                    <h3 class="text-2xl font-bold text-brand-500 font-mono">11</h3>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-surface-200 shadow-sm">
+                    <p class="text-sm text-surface-500 mb-1">Rejected</p>
+                    <h3 class="text-2xl font-bold text-red-500 font-mono">2</h3>
+                </div>
+            </div>
+
+            <!-- Pending Leave Requests Table -->
+            <div class="bg-white rounded-2xl border border-surface-200 shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-surface-100 flex items-center justify-between">
+                    <h3 class="font-semibold text-surface-900">Pending Leave Requests</h3>
+                    <span class="text-[10px] bg-amber-100 text-amber-600 px-2 py-1 rounded-full font-bold">5
+                        awaiting</span>
+                </div>
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-surface-50 border-b border-surface-200">
+                        <tr>
+                            <th class="px-6 py-4 text-xs font-semibold text-surface-500 uppercase">Employee</th>
+                            <th class="px-6 py-4 text-xs font-semibold text-surface-500 uppercase">Type</th>
+                            <th class="px-6 py-4 text-xs font-semibold text-surface-500 uppercase">Dates</th>
+                            <th class="px-6 py-4 text-xs font-semibold text-surface-500 uppercase">Duration</th>
+                            <th class="px-6 py-4 text-xs font-semibold text-surface-500 uppercase">Status</th>
+                            <th class="px-6 py-4 text-xs font-semibold text-surface-500 uppercase">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-surface-100">
+                        <tr class="hover:bg-surface-50/50 transition-smooth">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-xs font-bold">
+                                        SK</div>
+                                    <div>
+                                        <p class="text-sm font-medium text-surface-800">Sarah K.</p>
+                                        <p class="text-xs text-surface-400">Team Lead · Engineering</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4"><span class="text-sm text-surface-700">Annual Leave</span></td>
+                            <td class="px-6 py-4"><span class="text-sm text-surface-700 font-mono">Feb 20 – 22</span>
+                            </td>
+                            <td class="px-6 py-4"><span class="text-sm text-surface-700">3 days</span></td>
+                            <td class="px-6 py-4"><span
+                                    class="text-[10px] font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded-full">Pending</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex gap-2"><button
+                                        class="px-3 py-1.5 text-xs font-semibold bg-brand-50 text-brand-600 rounded-lg hover:bg-brand-100 transition-smooth cursor-pointer">Approve</button><button
+                                        class="px-3 py-1.5 text-xs font-semibold bg-red-50 text-red-500 rounded-lg hover:bg-red-100 transition-smooth cursor-pointer">Reject</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-surface-50/50 transition-smooth">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-violet-100 flex items-center justify-center text-violet-700 text-xs font-bold">
+                                        KB</div>
+                                    <div>
+                                        <p class="text-sm font-medium text-surface-800">Karim B.</p>
+                                        <p class="text-xs text-surface-400">Developer · Engineering</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4"><span class="text-sm text-surface-700">Sick Leave</span></td>
+                            <td class="px-6 py-4"><span class="text-sm text-surface-700 font-mono">Feb 14</span></td>
+                            <td class="px-6 py-4"><span class="text-sm text-surface-700">1 day</span></td>
+                            <td class="px-6 py-4"><span
+                                    class="text-[10px] font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded-full">Pending</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex gap-2"><button
+                                        class="px-3 py-1.5 text-xs font-semibold bg-brand-50 text-brand-600 rounded-lg hover:bg-brand-100 transition-smooth cursor-pointer">Approve</button><button
+                                        class="px-3 py-1.5 text-xs font-semibold bg-red-50 text-red-500 rounded-lg hover:bg-red-100 transition-smooth cursor-pointer">Reject</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-surface-50/50 transition-smooth">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 text-xs font-bold">
+                                        FZ</div>
+                                    <div>
+                                        <p class="text-sm font-medium text-surface-800">Fatima Z.</p>
+                                        <p class="text-xs text-surface-400">Designer · Product</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4"><span class="text-sm text-surface-700">Personal Leave</span></td>
+                            <td class="px-6 py-4"><span class="text-sm text-surface-700 font-mono">Feb 18 – 19</span>
+                            </td>
+                            <td class="px-6 py-4"><span class="text-sm text-surface-700">2 days</span></td>
+                            <td class="px-6 py-4"><span
+                                    class="text-[10px] font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded-full">Pending</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex gap-2"><button
+                                        class="px-3 py-1.5 text-xs font-semibold bg-brand-50 text-brand-600 rounded-lg hover:bg-brand-100 transition-smooth cursor-pointer">Approve</button><button
+                                        class="px-3 py-1.5 text-xs font-semibold bg-red-50 text-red-500 rounded-lg hover:bg-red-100 transition-smooth cursor-pointer">Reject</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
 </body>
 
 </html>

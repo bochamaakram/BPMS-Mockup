@@ -4,269 +4,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Approval Center - Enterprise App</title>
+    <title>Job In Tech — Approvals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <script src="tailwind-config.js"></script>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        .split-view {
-            display: grid;
-            grid-template-columns: 350px 1fr;
-            gap: 24px;
-            height: calc(100vh - 180px);
-            /* Adjust based on header/padding */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif
         }
 
-        .request-list-card {
-            background: white;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
+        .glass {
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(20px)
         }
 
-        .request-list-header {
-            padding: 16px;
-            border-bottom: 1px solid #f1f5f9;
+        .transition-smooth {
+            transition: all .3s cubic-bezier(.4, 0, .2, 1)
         }
 
-        .request-list {
-            overflow-y: auto;
-            flex: 1;
+        .nav-active {
+            position: relative
         }
 
-        .request-item {
-            padding: 16px;
-            border-bottom: 1px solid #f1f5f9;
-            cursor: pointer;
-            transition: background 0.2s;
-            border-left: 3px solid transparent;
-        }
-
-        .request-item:hover {
-            background: #f8fafc;
-        }
-
-        .request-item.active {
-            background: rgba(59, 130, 246, 0.05);
-            border-left-color: var(--primary-main);
-        }
-
-        .req-user {
-            font-weight: 600;
-            font-size: 0.95rem;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .req-time {
-            font-weight: 400;
-            color: var(--text-muted);
-            font-size: 0.75rem;
-        }
-
-        .req-subject {
-            font-size: 0.9rem;
-            margin-top: 4px;
-            color: var(--text-main);
-        }
-
-        .req-summary {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-top: 4px;
-            overflow: hidden;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-        }
-
-        .request-detail-card {
-            background: white;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .detail-header {
-            padding: 24px;
-            border-bottom: 1px solid #f1f5f9;
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-        }
-
-        .detail-content {
-            padding: 24px;
-            overflow-y: auto;
-            flex: 1;
-        }
-
-        .detail-footer {
-            padding: 16px 24px;
-            border-top: 1px solid #f1f5f9;
-            background: #f8fafc;
-            display: flex;
-            justify-content: flex-end;
-            gap: 12px;
-        }
-
-        .key-value-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            margin-bottom: 24px;
-        }
-
-        .kv-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
-
-        .kv-value {
-            font-size: 1rem;
-            font-weight: 500;
+        .nav-active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 60%;
+            background: linear-gradient(180deg, #10B981, #34D399);
+            border-radius: 0 4px 4px 0
         }
     </style>
 </head>
 
-<body>
+<body class="bg-surface-50 font-sans antialiased h-screen overflow-hidden flex">
+    <aside class="bg-white w-[260px] flex flex-col flex-shrink-0 border-r border-surface-200">
+        <div class="px-6 pt-7 pb-8">
+            <img src="logo_synchro_1770648921387.png" alt="Synchro Logo" class="h-12">
+        </div>
+        <nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mb-3">Main</p>
+            <a href="employee-dashboard.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-house w-5 text-center text-xs"></i>Dashboard</a>
+            <a href="my-requests.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-paper-plane w-5 text-center text-xs"></i>Submit Request</a>
+            <a href="request-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-arrows-spin w-5 text-center text-xs"></i>Request Center</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">HR &
+                Recruitment</p>
+            <a href="recruitment-pipeline.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-user-plus w-5 text-center text-xs"></i>Recruitment</a>
+            <a href="corporate-health.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-calendar-check w-5 text-center text-xs"></i>Leave Management</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Management &
+                Finance
+            </p>
+            <a href="approval-center.html"
+                class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-50 text-brand-600 font-medium text-sm transition-smooth"><i
+                    class="fa-solid fa-clipboard-check w-5 text-center text-xs"></i>Approvals</a>
+            <a href="workflow-builder.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-diagram-project w-5 text-center text-xs"></i>Workflows</a>
+            <a href="financial-oversight.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-receipt w-5 text-center text-xs"></i>Expense Validation</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Reports</p>
+            <a href="team-performance.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-chart-line w-5 text-center text-xs"></i>Performance</a>
+            <a href="ai-studio.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-wand-magic-sparkles w-5 text-center text-xs"></i>AI Studio</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Admin</p>
+            <a href="audit-logs.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-shield-halved w-5 text-center text-xs"></i>Audit Logs</a>
+            <a href="user-management.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-users-gear w-5 text-center text-xs"></i>User Management</a>
+        </nav>
+    </aside>
 
-    <div class="app-container">
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <header class="top-header">
-                <div class="header-search">
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="text" class="search-input" placeholder="Search approvals...">
-                </div>
-                <div class="user-profile">
-                    <div style="text-align: right; margin-right: 8px;">
-                        <div style="font-weight: 600; font-size: 0.9rem;">Sarah Connor</div>
-                        <div style="font-size: 0.75rem; color: var(--text-muted);">HR Manager</div>
-                    </div>
-                    <div class="avatar" style="background: var(--accent-main); color: white;">SC</div>
-                </div>
-            </header>
-
-            <div class="page-content" style="height: 100vh; overflow: hidden; padding-bottom: 0;">
-                <div class="page-header" style="margin-bottom: 16px;">
-                    <div>
-                        <h1 class="page-title">Approval Center</h1>
-                        <p class="page-subtitle">5 requests waiting for your action.</p>
-                    </div>
-                </div>
-
-                <div class="split-view animate-fade-in">
-                    <!-- List Side -->
-                    <div class="request-list-card">
-                        <div class="request-list-header">
-                            <input type="text" class="search-input" placeholder="Filter..."
-                                style="padding: 8px 16px 8px 36px; font-size: 0.85rem;">
-                            <i class="fa-solid fa-filter"
-                                style="position: absolute; right: 28px; top: 28px; color: var(--text-muted);"></i>
-                        </div>
-                        <div class="request-list">
-                            <div class="request-item active">
-                                <div class="req-user">John Smith <span class="req-time">2h ago</span></div>
-                                <div class="req-subject">Leave Request: Annual</div>
-                                <div class="req-summary">Requesting 5 days off in Dec for family...</div>
-                            </div>
-                            <div class="request-item">
-                                <div class="req-user">Emily Chen <span class="req-time">5h ago</span></div>
-                                <div class="req-subject">Expense: Client Dinner</div>
-                                <div class="req-summary">$150.00 for dinner with Acme Corp...</div>
-                            </div>
-                            <div class="request-item">
-                                <div class="req-user">Mike Ross <span class="req-time">1d ago</span></div>
-                                <div class="req-subject">Equipment Request</div>
-                                <div class="req-summary">New ergonomic chair for home office...</div>
-                            </div>
-                            <div class="request-item">
-                                <div class="req-user">David Kim <span class="req-time">Jan 12</span></div>
-                                <div class="req-subject">Training Budget</div>
-                                <div class="req-summary">React Advanced Course fee reimbursement...</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Detail Side -->
-                    <div class="request-detail-card">
-                        <div class="detail-header">
-                            <div>
-                                <h2 style="font-size: 1.5rem; margin-bottom: 4px;">Leave Request: Annual</h2>
-                                <span class="status-badge status-pending">Pending Approval</span>
-                            </div>
-                            <div style="text-align: right;">
-                                <div style="font-size: 0.9rem; color: var(--text-muted);">Request ID</div>
-                                <div style="font-weight: 600;">#REQ-2024-001</div>
-                            </div>
-                        </div>
-
-                        <div class="detail-content">
-                            <div class="key-value-grid">
-                                <div>
-                                    <div class="kv-label">Employee</div>
-                                    <div class="kv-value">John Smith <span
-                                            style="font-size: 0.8rem; font-weight: 400; color: var(--text-muted);">(Software
-                                            Engineer)</span></div>
-                                </div>
-                                <div>
-                                    <div class="kv-label">Submitted On</div>
-                                    <div class="kv-value">Oct 12, 2024 at 09:30 AM</div>
-                                </div>
-                                <div>
-                                    <div class="kv-label">Leave Type</div>
-                                    <div class="kv-value">Annual Leave (Vacation)</div>
-                                </div>
-                                <div>
-                                    <div class="kv-label">Duration</div>
-                                    <div class="kv-value">5 Days (Dec 20 - Dec 25)</div>
-                                </div>
-                            </div>
-
-                            <div style="margin-bottom: 24px;">
-                                <div class="kv-label">Reason / Comments</div>
-                                <div
-                                    style="background: #f8fafc; padding: 16px; border-radius: 8px; font-size: 0.95rem; border: 1px solid #e2e8f0;">
-                                    Planning to take the week before Christmas off to visit family. All current tasks
-                                    will be handed over to Mike before I leave.
-                                </div>
-                            </div>
-
-                            <div style="margin-bottom: 24px;">
-                                <div class="kv-label">Entitlement Balance</div>
-                                <div style="display: flex; gap: 16px; margin-top: 8px;">
-                                    <div style="padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; flex: 1;">
-                                        <div style="font-size: 0.8rem; color: var(--text-muted);">Annual Total</div>
-                                        <div style="font-weight: 700; font-size: 1.1rem;">25 Days</div>
-                                    </div>
-                                    <div style="padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; flex: 1;">
-                                        <div style="font-size: 0.8rem; color: var(--text-muted);">Remaining</div>
-                                        <div style="font-weight: 700; font-size: 1.1rem; color: var(--success);">12 Days
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="detail-footer">
-                            <button class="btn btn-secondary">Request Changes</button>
-                            <button class="btn" style="background: var(--danger-icon); color: white;">Reject</button>
-                            <button class="btn" style="background: var(--success); color: white;">Approve
-                                Request</button>
-                        </div>
-                    </div>
-                </div>
-
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header
+            class="glass h-16 border-b border-surface-200/60 flex items-center justify-between px-6 z-10 flex-shrink-0">
+            <div>
+                <h2 class="text-lg font-bold text-surface-900">Approval Center</h2>
+                <p class="text-xs text-surface-500">Manager / RH / Finance · Approve / Reject Requests</p>
             </div>
-        </main>
-    </div>
+            <div class="flex gap-2">
+                <button
+                    class="bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-md transition-smooth cursor-pointer"><i
+                        class="fa-solid fa-check-double mr-1"></i>Bulk Approve</button>
+                <button
+                    class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-md transition-smooth cursor-pointer"><i
+                        class="fa-solid fa-xmark mr-1"></i>Bulk Reject</button>
+            </div>
+        </header>
 
-    <script src="script.js"></script>
+        <div class="flex-1 overflow-y-auto px-6 py-6 space-y-4">
+            <!-- Approval Item 1 -->
+            <div class="bg-white rounded-2xl border border-surface-200 shadow-sm p-6 hover:shadow-md transition-smooth">
+                <div class="flex items-start justify-between">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-11 h-11 rounded-full bg-gradient-to-br from-blue-400 to-blue-500 flex items-center justify-center text-white text-sm font-bold shadow-md">
+                            SK</div>
+                        <div>
+                            <h4 class="font-bold text-surface-900">Leave Request — Annual Leave</h4>
+                            <p class="text-sm text-surface-500 mt-0.5">Sarah K. · Team Lead, Engineering</p>
+                            <p class="text-xs text-surface-400 mt-2 bg-surface-50 inline-block px-3 py-1 rounded-lg"><i
+                                    class="fa-regular fa-calendar mr-1"></i>Feb 20 – 22, 2026 (3 days)</p>
+                            <p class="text-sm text-surface-600 mt-3 italic">"Family event — will delegate to Omar H.
+                                during absence."</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 flex-shrink-0">
+                        <button
+                            class="px-4 py-2 text-sm font-semibold bg-brand-500 text-white rounded-xl hover:bg-brand-600 shadow-md transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-check mr-1"></i>Approve</button>
+                        <button
+                            class="px-4 py-2 text-sm font-semibold bg-red-50 text-red-500 rounded-xl hover:bg-red-100 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-xmark mr-1"></i>Reject</button>
+                        <button
+                            class="px-3 py-2 text-sm text-surface-500 hover:text-surface-900 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Approval Item 2 -->
+            <div class="bg-white rounded-2xl border border-surface-200 shadow-sm p-6 hover:shadow-md transition-smooth">
+                <div class="flex items-start justify-between">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-11 h-11 rounded-full bg-gradient-to-br from-violet-400 to-violet-500 flex items-center justify-center text-white text-sm font-bold shadow-md">
+                            MR</div>
+                        <div>
+                            <h4 class="font-bold text-surface-900">Expense Report — Developer Conference 2026</h4>
+                            <p class="text-sm text-surface-500 mt-0.5">Maria R. · Product Manager</p>
+                            <p class="text-xs text-surface-400 mt-2 bg-surface-50 inline-block px-3 py-1 rounded-lg"><i
+                                    class="fa-solid fa-dollar-sign mr-1"></i>Amount: $2,450.00</p>
+                            <p class="text-sm text-surface-600 mt-3 italic">"Registration, travel, and accommodation for
+                                ReactConf 2026."</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 flex-shrink-0">
+                        <button
+                            class="px-4 py-2 text-sm font-semibold bg-brand-500 text-white rounded-xl hover:bg-brand-600 shadow-md transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-check mr-1"></i>Approve</button>
+                        <button
+                            class="px-4 py-2 text-sm font-semibold bg-red-50 text-red-500 rounded-xl hover:bg-red-100 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-xmark mr-1"></i>Reject</button>
+                        <button
+                            class="px-3 py-2 text-sm text-surface-500 hover:text-surface-900 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Approval Item 3 -->
+            <div class="bg-white rounded-2xl border border-surface-200 shadow-sm p-6 hover:shadow-md transition-smooth">
+                <div class="flex items-start justify-between">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-11 h-11 rounded-full bg-gradient-to-br from-brand-400 to-brand-500 flex items-center justify-center text-white text-sm font-bold shadow-md">
+                            HR</div>
+                        <div>
+                            <h4 class="font-bold text-surface-900">Offer Letter — Emily Clark, Data Analyst</h4>
+                            <p class="text-sm text-surface-500 mt-0.5">HR Department · Recruitment</p>
+                            <p class="text-xs text-surface-400 mt-2 bg-surface-50 inline-block px-3 py-1 rounded-lg"><i
+                                    class="fa-solid fa-file-contract mr-1"></i>Salary: $75,000/year · Start: March 1</p>
+                            <p class="text-sm text-surface-600 mt-3 italic">"Passed technical interview. Recommended by
+                                hiring panel unanimously."</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 flex-shrink-0">
+                        <button
+                            class="px-4 py-2 text-sm font-semibold bg-brand-500 text-white rounded-xl hover:bg-brand-600 shadow-md transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-check mr-1"></i>Approve</button>
+                        <button
+                            class="px-4 py-2 text-sm font-semibold bg-red-50 text-red-500 rounded-xl hover:bg-red-100 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-xmark mr-1"></i>Reject</button>
+                        <button
+                            class="px-3 py-2 text-sm text-surface-500 hover:text-surface-900 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
 </body>
 
 </html>

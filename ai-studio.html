@@ -4,468 +4,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Studio - Enterprise App</title>
+    <title>Job In Tech — AI Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <script src="tailwind-config.js"></script>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        /* AI Studio Specific layout */
-        .ai-layout {
-            display: flex;
-            gap: 24px;
-            height: calc(100vh - 140px);
-            /* Adjust based on header/padding */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif
         }
 
-        /* Actions Menu (Left Panel) */
-        .actions-panel {
-            width: 300px;
-            background: white;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            flex-shrink: 0;
+        .glass {
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(20px)
         }
 
-        .actions-header {
-            padding: 20px;
-            border-bottom: 1px solid #f1f5f9;
-            background: #f8fafc;
+        .transition-smooth {
+            transition: all .3s cubic-bezier(.4, 0, .2, 1)
         }
 
-        .actions-title {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-main);
+        .nav-active {
+            position: relative
         }
 
-        .actions-list {
-            padding: 16px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .action-btn {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px;
-            background: white;
-            border: 1px solid #e2e8f0;
-            border-radius: var(--radius-md);
-            cursor: pointer;
-            transition: all 0.2s;
-            text-align: left;
-        }
-
-        .action-btn:hover {
-            border-color: var(--accent-main);
-            background: rgba(139, 92, 246, 0.05);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .action-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            background: var(--bg-body);
-            color: var(--accent-main);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-        }
-
-        .action-info {
-            flex: 1;
-        }
-
-        .action-name {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text-main);
-            margin-bottom: 2px;
-        }
-
-        .action-desc {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        /* Chat Interface (Right Panel) */
-        .chat-panel {
-            flex: 1;
-            background: white;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .chat-header {
-            padding: 16px 24px;
-            border-bottom: 1px solid #f1f5f9;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: white;
-            z-index: 2;
-        }
-
-        .ai-status {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--success);
-            border-radius: 50%;
-            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
-        }
-
-        .chat-messages {
-            flex: 1;
-            padding: 24px;
-            overflow-y: auto;
-            background: var(--bg-body);
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .message {
-            display: flex;
-            gap: 16px;
-            max-width: 80%;
-            animation: fadeIn 0.3s ease-out;
-        }
-
-        .message.user {
-            align-self: flex-end;
-            flex-direction: row-reverse;
-        }
-
-        .message.ai {
-            align-self: flex-start;
-        }
-
-        .msg-avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            color: white;
-        }
-
-        .msg-avatar.ai {
-            background: linear-gradient(135deg, var(--accent-main), #7c3aed);
-        }
-
-        .msg-avatar.user {
-            background: var(--primary-main);
-        }
-
-        .msg-bubble {
-            background: white;
-            padding: 16px;
-            border-radius: 16px;
-            box-shadow: var(--shadow-sm);
-            line-height: 1.5;
-            font-size: 0.95rem;
-            position: relative;
-        }
-
-        .message.user .msg-bubble {
-            background: var(--primary-main);
-            color: white;
-            border-bottom-right-radius: 4px;
-        }
-
-        .message.ai .msg-bubble {
-            border-top-left-radius: 4px;
-            color: var(--text-main);
-        }
-
-        .data-attachment {
-            margin-top: 12px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 12px;
-            font-size: 0.85rem;
-        }
-
-        .data-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 6px 0;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .data-row:last-child {
-            border-bottom: none;
-        }
-
-        .chat-input-area {
-            padding: 20px;
-            background: white;
-            border-top: 1px solid #f1f5f9;
-        }
-
-        .input-wrapper {
-            position: relative;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 4px;
-            transition: all 0.2s;
-        }
-
-        .input-wrapper:focus-within {
-            background: white;
-            border-color: var(--accent-main);
-            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
-        }
-
-        .chat-input {
-            width: 100%;
-            border: none;
-            background: transparent;
-            padding: 12px 16px;
-            font-size: 0.95rem;
-            resize: none;
-            height: 48px;
-            outline: none;
-            font-family: inherit;
-        }
-
-        .input-actions {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 8px 8px 8px;
-        }
-
-        .btn-icon {
-            width: 32px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 6px;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .btn-icon:hover {
-            background: #e2e8f0;
-            color: var(--text-main);
-        }
-
-        .send-btn {
-            background: var(--accent-main);
-            color: white;
-            padding: 6px 16px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            border: none;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.2s;
-        }
-
-        .send-btn:hover {
-            background: var(--accent-hover);
+        .nav-active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 60%;
+            background: linear-gradient(180deg, #10B981, #34D399);
+            border-radius: 0 4px 4px 0
         }
     </style>
 </head>
 
-<body>
+<body class="bg-surface-50 font-sans antialiased h-screen overflow-hidden flex">
+    <aside class="bg-white w-[260px] flex flex-col flex-shrink-0 border-r border-surface-200">
+        <div class="px-6 pt-7 pb-8">
+            <img src="logo_synchro_1770648921387.png" alt="Synchro Logo" class="h-12">
+        </div>
+        <nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mb-3">Main</p>
+            <a href="employee-dashboard.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-house w-5 text-center text-xs"></i>Dashboard</a>
+            <a href="my-requests.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-paper-plane w-5 text-center text-xs"></i>Submit Request</a>
+            <a href="request-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-arrows-spin w-5 text-center text-xs"></i>Request Center</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">HR &
+                Recruitment</p>
+            <a href="recruitment-pipeline.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-user-plus w-5 text-center text-xs"></i>Recruitment</a>
+            <a href="corporate-health.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-calendar-check w-5 text-center text-xs"></i>Leave Management</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Management &
+                Finance
+            </p>
+            <a href="approval-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-clipboard-check w-5 text-center text-xs"></i>Approvals</a>
+            <a href="workflow-builder.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-diagram-project w-5 text-center text-xs"></i>Workflows</a>
+            <a href="financial-oversight.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-receipt w-5 text-center text-xs"></i>Expense Validation</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Reports</p>
+            <a href="team-performance.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-chart-line w-5 text-center text-xs"></i>Performance</a>
+            <a href="ai-studio.html"
+                class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-50 text-brand-600 font-medium text-sm transition-smooth"><i
+                    class="fa-solid fa-wand-magic-sparkles w-5 text-center text-xs"></i>AI Studio</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Admin</p>
+            <a href="audit-logs.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-shield-halved w-5 text-center text-xs"></i>Audit Logs</a>
+            <a href="user-management.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-users-gear w-5 text-center text-xs"></i>User Management</a>
+        </nav>
+    </aside>
 
-    <div class="app-container">
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <header class="top-header">
-                <div class="header-search">
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="text" class="search-input" placeholder="Search insights...">
-                </div>
-                <div class="user-profile">
-                    <div class="avatar" style="background: var(--accent-main); color: white;">IA</div>
-                </div>
-            </header>
-
-            <div class="page-content">
-                <div class="page-header" style="margin-bottom: 16px;">
-                    <div>
-                        <h1 class="page-title">AI Optimization Studio</h1>
-                        <p class="page-subtitle">Interactive AI Assistant & Automation Hub</p>
-                    </div>
-                </div>
-
-                <div class="ai-layout animate-fade-in">
-                    <!-- Actions Menu (Left) -->
-                    <div class="actions-panel">
-                        <div class="actions-header">
-                            <div class="actions-title">Quick Actions</div>
-                        </div>
-                        <div class="actions-list">
-                            <div class="action-btn">
-                                <div class="action-icon"
-                                    style="background: rgba(16, 185, 129, 0.1); color: var(--success);">
-                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                                </div>
-                                <div class="action-info">
-                                    <div class="action-name">Analyze Trends</div>
-                                    <div class="action-desc">Identify Q4 anomalies</div>
-                                </div>
-                            </div>
-                            <div class="action-btn">
-                                <div class="action-icon"
-                                    style="background: rgba(59, 130, 246, 0.1); color: var(--primary-main);">
-                                    <i class="fa-solid fa-list-check"></i>
-                                </div>
-                                <div class="action-info">
-                                    <div class="action-name">Generate Tasks</div>
-                                    <div class="action-desc">Create tasks from data</div>
-                                </div>
-                            </div>
-                            <div class="action-btn">
-                                <div class="action-icon"
-                                    style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">
-                                    <i class="fa-solid fa-note-sticky"></i>
-                                </div>
-                                <div class="action-info">
-                                    <div class="action-name">Draft Notes</div>
-                                    <div class="action-desc">Summarize recent logs</div>
-                                </div>
-                            </div>
-                            <div class="action-btn">
-                                <div class="action-icon"
-                                    style="background: rgba(239, 68, 68, 0.1); color: var(--danger);">
-                                    <i class="fa-solid fa-shield-halved"></i>
-                                </div>
-                                <div class="action-info">
-                                    <div class="action-name">Security Scan</div>
-                                    <div class="action-desc">Check for vulnerabilities</div>
-                                </div>
-                            </div>
-                            <div class="action-btn">
-                                <div class="action-icon">
-                                    <i class="fa-solid fa-envelope-open-text"></i>
-                                </div>
-                                <div class="action-info">
-                                    <div class="action-name">Draft Emails</div>
-                                    <div class="action-desc">Prepare team updates</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Chat Interface (Right) -->
-                    <div class="chat-panel">
-                        <div class="chat-header">
-                            <div class="ai-status">
-                                <div class="status-dot"></div>
-                                Cortex AI Online
-                            </div>
-                            <div>
-                                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;"><i
-                                        class="fa-solid fa-rotate-right"></i> Reset Context</button>
-                            </div>
-                        </div>
-
-                        <div class="chat-messages">
-                            <!-- AI Greeting -->
-                            <div class="message ai">
-                                <div class="msg-avatar ai"><i class="fa-solid fa-robot"></i></div>
-                                <div class="msg-bubble">
-                                    Hello! I'm connected to the organization's data lake. I can help you fetch real-time
-                                    metrics, generate reports, or automate workflows.<br><br>
-                                    <strong>Try asking:</strong> "What is the current burn rate for the Engineering
-                                    department?"
-                                </div>
-                            </div>
-
-                            <!-- User Query -->
-                            <div class="message user">
-                                <div class="msg-avatar user">ME</div>
-                                <div class="msg-bubble">
-                                    Show me the breakdown of pending expense requests over $500.
-                                </div>
-                            </div>
-
-                            <!-- AI Response with Data -->
-                            <div class="message ai">
-                                <div class="msg-avatar ai"><i class="fa-solid fa-robot"></i></div>
-                                <div class="msg-bubble">
-                                    I found <strong>12 pending requests</strong> exceeding $500. Here are the top 3
-                                    items requiring immediate attention:
-
-                                    <div class="data-attachment">
-                                        <div class="data-row">
-                                            <span style="color: var(--text-muted);">Marketing Ad Spend</span>
-                                            <span style="font-weight: 600;">$45,000</span>
-                                        </div>
-                                        <div class="data-row">
-                                            <span style="color: var(--text-muted);">Server Upgrades (Eng)</span>
-                                            <span style="font-weight: 600;">$12,500</span>
-                                        </div>
-                                        <div class="data-row">
-                                            <span style="color: var(--text-muted);">Team Offsite (HR)</span>
-                                            <span style="font-weight: 600;">$8,200</span>
-                                        </div>
-                                    </div>
-                                    <br>
-                                    Would you like me to flag these for the CFO?
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="chat-input-area">
-                            <div class="input-wrapper">
-                                <textarea class="chat-input" placeholder="Type your message..."></textarea>
-                                <div class="input-actions">
-                                    <div style="display: flex; gap: 8px;">
-                                        <div class="btn-icon" title="Attach File"><i class="fa-solid fa-paperclip"></i>
-                                        </div>
-                                        <div class="btn-icon" title="Voice Input"><i class="fa-solid fa-microphone"></i>
-                                        </div>
-                                    </div>
-                                    <button class="send-btn">
-                                        Send <i class="fa-solid fa-paper-plane"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header
+            class="glass h-16 border-b border-surface-200/60 flex items-center justify-between px-6 z-10 flex-shrink-0">
+            <div>
+                <h2 class="text-lg font-bold text-surface-900">AI Studio</h2>
+                <p class="text-xs text-surface-500">AI · Suggest Optimization · Propose to Manager</p>
             </div>
-        </main>
-    </div>
+        </header>
 
-    <script src="script.js"></script>
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+            <!-- Bot Message 1 -->
+            <div class="flex gap-4 max-w-2xl">
+                <div class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center flex-shrink-0"><i
+                        class="fa-solid fa-robot text-brand-600 text-sm"></i></div>
+                <div class="bg-surface-100 p-4 rounded-2xl rounded-tl-none border border-surface-200">
+                    <p class="text-sm text-surface-700">Hello! I'm your recruitment AI assistant. I've analyzed the
+                        current pipeline and have some optimization suggestions for you. 📊</p>
+                </div>
+            </div>
+
+            <!-- User Message -->
+            <div class="flex gap-4 max-w-2xl ml-auto flex-row-reverse">
+                <div
+                    class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center flex-shrink-0 text-white text-xs font-bold">
+                    AJ</div>
+                <div class="bg-brand-500 p-4 rounded-2xl rounded-tr-none">
+                    <p class="text-sm text-white">What optimizations do you suggest for our Frontend Developer hiring?
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bot Message 2 - Suggestion -->
+            <div class="flex gap-4 max-w-2xl">
+                <div class="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center flex-shrink-0"><i
+                        class="fa-solid fa-robot text-brand-600 text-sm"></i></div>
+                <div class="bg-surface-100 p-4 rounded-2xl rounded-tl-none border border-surface-200">
+                    <p class="text-sm text-surface-700 mb-3">Based on your pipeline data, here are my suggestions:</p>
+                    <div class="space-y-3">
+                        <div class="bg-white p-3 rounded-xl border border-surface-200">
+                            <p class="text-sm font-semibold text-surface-800"><i
+                                    class="fa-solid fa-lightbulb text-amber-400 mr-2"></i>Batch Interview Scheduling</p>
+                            <p class="text-xs text-surface-500 mt-1">Schedule all 5 Frontend candidates on the same day.
+                                This could reduce time-to-hire by <strong>30%</strong>.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-surface-200">
+                            <p class="text-sm font-semibold text-surface-800"><i
+                                    class="fa-solid fa-lightbulb text-amber-400 mr-2"></i>Technical Assessment First</p>
+                            <p class="text-xs text-surface-500 mt-1">Move technical assessment before HR screening. Data
+                                shows <strong>40%</strong> of candidates fail technical — this saves HR time.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-surface-200">
+                            <p class="text-sm font-semibold text-surface-800"><i
+                                    class="fa-solid fa-lightbulb text-amber-400 mr-2"></i>Salary Range Adjustment</p>
+                            <p class="text-xs text-surface-500 mt-1">Market data shows Frontend salaries increased
+                                <strong>12%</strong> in Q4. Adjusting your offer might improve acceptance rate.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex gap-2">
+                        <button
+                            class="px-4 py-2 bg-gradient-to-r from-brand-500 to-brand-600 text-white text-xs font-semibold rounded-xl shadow-md hover:shadow-lg transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-paper-plane mr-1"></i>Propose to Manager</button>
+                        <button
+                            class="px-4 py-2 bg-white border border-surface-200 text-surface-700 text-xs font-semibold rounded-xl hover:bg-surface-50 transition-smooth cursor-pointer">Ask
+                            More Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-4 border-t border-surface-100 bg-surface-50">
+            <div class="flex items-center gap-3 bg-white border border-surface-200 rounded-2xl px-4 py-3 shadow-sm">
+                <input type="text" placeholder="Ask AI for recruitment insights..."
+                    class="flex-1 text-sm bg-transparent outline-none text-surface-800 placeholder:text-surface-400">
+                <button class="text-surface-400 hover:text-brand-500 transition-smooth cursor-pointer"><i
+                        class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </main>
 </body>
 
 </html>

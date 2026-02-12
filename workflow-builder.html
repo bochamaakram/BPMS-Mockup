@@ -4,201 +4,323 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workflow Builder - Enterprise App</title>
+    <title>Job In Tech — Workflow Editor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <script src="tailwind-config.js"></script>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        .workflow-editor {
-            display: grid;
-            grid-template-columns: 240px 1fr 300px;
-            height: calc(100vh - 120px);
-            background: #fff;
-            border-radius: var(--radius-lg);
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
             overflow: hidden;
-            box-shadow: var(--shadow-sm);
+            /* Prevent scrolling for canvas feel */
         }
 
-        .we-sidebar {
-            background: #f8fafc;
-            border-right: 1px solid #e2e8f0;
-            padding: 16px;
+        .glass {
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(20px)
         }
 
-        .we-canvas {
-            background:
-                radial-gradient(circle, #e2e8f0 1px, transparent 1px);
+        .nav-active {
+            position: relative
+        }
+
+        .nav-active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 60%;
+            background: linear-gradient(180deg, #10B981, #34D399);
+            border-radius: 0 4px 4px 0
+        }
+
+        /* n8n Style Canvas Background */
+        .canvas-bg {
+            background-color: #F8FAFC;
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
             background-size: 20px 20px;
-            position: relative;
-            overflow: auto;
-            padding: 40px;
         }
 
-        .we-props {
-            background: #f8fafc;
-            border-left: 1px solid #e2e8f0;
-            padding: 16px;
-        }
-
-        .node-palette-item {
+        /* Node Styling */
+        .node {
+            position: absolute;
+            width: 220px;
             background: white;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            margin-bottom: 8px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid #E2E8F0;
+            transition: all 0.2s ease;
             cursor: grab;
+            z-index: 10;
+        }
+
+        .node:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-color: #3B82F6;
+        }
+
+        .node-header {
+            padding: 12px;
+            border-bottom: 1px solid #F1F5F9;
             display: flex;
             align-items: center;
-            gap: 12px;
-            font-size: 0.9rem;
-            box-shadow: var(--shadow-sm);
+            gap: 10px;
         }
 
-        .node-palette-item:hover {
-            transform: translateY(-2px);
-        }
-
-        .canvas-node {
+        /* Input/Output Ports */
+        .port {
+            width: 12px;
+            height: 12px;
+            background: #94A3B8;
+            border-radius: 50%;
+            border: 2px solid white;
             position: absolute;
-            background: white;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 16px;
-            width: 200px;
-            box-shadow: var(--shadow-md);
-            cursor: move;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
         }
 
-        .canvas-node.selected {
-            border-color: var(--primary-main);
-            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        .port-in {
+            left: -6px;
         }
 
-        .connector-line {
+        .port-out {
+            right: -6px;
+        }
+
+        .port:hover {
+            background: #3B82F6;
+            cursor: crosshair;
+        }
+
+        /* Connection Lines */
+        .connection {
             position: absolute;
-            background: #cbd5e1;
             height: 2px;
-            z-index: 0;
+            background: #CBD5E1;
             transform-origin: 0 50%;
+            z-index: 0;
+        }
+
+        .plus-button {
+            transition: all 0.2s;
+        }
+
+        .plus-button:hover {
+            transform: scale(1.1);
         }
     </style>
 </head>
 
-<body>
+<body class="bg-surface-50 font-sans antialiased h-screen flex">
+    <aside class="bg-white w-[260px] flex flex-col flex-shrink-0 border-r border-surface-200 z-50">
+        <div class="px-6 pt-7 pb-8">
+            <img src="logo_synchro_1770648921387.png" alt="Synchro Logo" class="h-12">
+        </div>
+        <nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mb-3">Main</p>
+            <a href="employee-dashboard.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-house w-5 text-center text-xs"></i>Dashboard</a>
+            <a href="my-requests.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-paper-plane w-5 text-center text-xs"></i>Submit Request</a>
+            <a href="request-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-arrows-spin w-5 text-center text-xs"></i>Request Center</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">HR &
+                Recruitment</p>
+            <a href="recruitment-pipeline.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-user-plus w-5 text-center text-xs"></i>Recruitment</a>
+            <a href="corporate-health.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-calendar-check w-5 text-center text-xs"></i>Leave Management</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Management &
+                Finance
+            </p>
+            <a href="approval-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-clipboard-check w-5 text-center text-xs"></i>Approvals</a>
+            <a href="workflow-builder.html"
+                class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-50 text-brand-600 font-medium text-sm transition-smooth"><i
+                    class="fa-solid fa-diagram-project w-5 text-center text-xs"></i>Workflows</a>
+            <a href="financial-oversight.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-receipt w-5 text-center text-xs"></i>Expense Validation</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Reports</p>
+            <a href="team-performance.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-chart-line w-5 text-center text-xs"></i>Performance</a>
+            <a href="ai-studio.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-wand-magic-sparkles w-5 text-center text-xs"></i>AI Studio</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Admin</p>
+            <a href="audit-logs.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-shield-halved w-5 text-center text-xs"></i>Audit Logs</a>
+            <a href="user-management.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-users-gear w-5 text-center text-xs"></i>User Management</a>
+        </nav>
+    </aside>
 
-    <div class="app-container">
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <header class="top-header">
-                <div style="font-weight: 600; font-size: 1.1rem; flex: 1;">Workflow Designer: Expense Processing v2
-                </div>
-                <div style="display: flex; gap: 12px;">
-                    <button class="btn btn-secondary">Discard Changes</button>
-                    <button class="btn btn-primary"><i class="fa-solid fa-save"></i> Save & Publish</button>
-                </div>
-            </header>
-
-            <div class="page-content" style="height: 100vh; overflow: hidden; padding-bottom: 0;">
-                <div class="workflow-editor animate-fade-in">
-                    <!-- Toolbox -->
-                    <div class="we-sidebar">
-                        <h4 style="margin-bottom: 16px; font-size: 0.85rem; text-transform: uppercase;">Elements</h4>
-
-                        <div class="node-palette-item">
-                            <i class="fa-solid fa-play" style="color: var(--success);"></i> Start Event
-                        </div>
-                        <div class="node-palette-item">
-                            <i class="fa-solid fa-user-check" style="color: var(--primary-main);"></i> User Approval
-                        </div>
-                        <div class="node-palette-item">
-                            <i class="fa-solid fa-robot" style="color: var(--accent-main);"></i> AI Analysis
-                        </div>
-                        <div class="node-palette-item">
-                            <i class="fa-solid fa-envelope" style="color: var(--warning);"></i> Send Email
-                        </div>
-                        <div class="node-palette-item">
-                            <i class="fa-solid fa-flag-checkered" style="color: var(--danger);"></i> End Event
-                        </div>
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative">
+        <!-- Editor Header -->
+        <header
+            class="glass h-16 border-b border-surface-200/60 flex items-center justify-between px-6 z-20 flex-shrink-0 absolute top-0 left-0 right-0">
+            <div class="flex items-center gap-4">
+                <div class="w-8 h-8 rounded bg-brand-500 text-white flex items-center justify-center font-bold text-xs">
+                    <i class="fa-solid fa-bolt"></i></div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-sm font-bold text-surface-900">New Hire Onboarding Flow</h2>
+                        <span
+                            class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-bold">Active</span>
                     </div>
-
-                    <!-- Canvas -->
-                    <div class="we-canvas">
-                        <!-- Simulated SVG Connections -->
-                        <div class="connector-line" style="top: 135px; left: 280px; width: 100px;"></div>
-                        <div class="connector-line" style="top: 135px; left: 580px; width: 100px;"></div>
-
-                        <!-- Nodes -->
-                        <div class="canvas-node" style="top: 100px; left: 80px;">
-                            <div
-                                style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem;">
-                                <i class="fa-solid fa-play" style="color: var(--success);"></i> Submit Request
-                            </div>
-                        </div>
-
-                        <div class="canvas-node selected" style="top: 100px; left: 380px;">
-                            <div
-                                style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-                                <div
-                                    style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem;">
-                                    <i class="fa-solid fa-user-check" style="color: var(--primary-main);"></i> Manager
-                                    Approval
-                                </div>
-                                <i class="fa-solid fa-gear" style="font-size: 0.8rem; color: var(--text-muted);"></i>
-                            </div>
-                            <div style="font-size: 0.75rem; color: var(--text-muted);">Assignee: ${initiator.manager}
-                            </div>
-                        </div>
-
-                        <div class="canvas-node" style="top: 100px; left: 680px;">
-                            <div
-                                style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem;">
-                                <i class="fa-solid fa-flag-checkered" style="color: var(--danger);"></i> Process Payment
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Properties -->
-                    <div class="we-props">
-                        <h4 style="margin-bottom: 16px; font-size: 0.85rem; text-transform: uppercase;">Node Properties
-                        </h4>
-
-                        <div style="margin-bottom: 16px;">
-                            <label class="form-label" style="font-size: 0.85rem;">Step Name</label>
-                            <input type="text" class="search-input" value="Manager Approval"
-                                style="font-size: 0.9rem; padding: 8px;">
-                        </div>
-
-                        <div style="margin-bottom: 16px;">
-                            <label class="form-label" style="font-size: 0.85rem;">Assignee Type</label>
-                            <select class="search-input" style="font-size: 0.9rem; padding: 8px;">
-                                <option>Relational (Manager)</option>
-                                <option>Specific User</option>
-                                <option>Specific Role (e.g. Finance)</option>
-                            </select>
-                        </div>
-
-                        <div style="margin-bottom: 16px;">
-                            <label class="form-label" style="font-size: 0.85rem;">Timeout (Hours)</label>
-                            <input type="number" class="search-input" value="48"
-                                style="font-size: 0.9rem; padding: 8px;">
-                        </div>
-
-                        <div style="margin-bottom: 16px;">
-                            <label class="form-label" style="font-size: 0.85rem;">Validations</label>
-                            <div
-                                style="background: white; padding: 8px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 0.85rem;">
-                                <div style="display: flex; gap: 8px; align-items: center;">
-                                    <input type="checkbox" checked> <span>Require Comments on Reject</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <p class="text-[10px] text-surface-500">Last saved 2 mins ago</p>
                 </div>
             </div>
-        </main>
-    </div>
 
-    <script src="script.js"></script>
+            <div class="flex items-center gap-3">
+                <button
+                    class="w-8 h-8 rounded-lg flex items-center justify-center text-surface-500 hover:bg-surface-100 transition-smooth">
+                    <i class="fa-solid fa-clock-rotate-left text-xs"></i>
+                </button>
+                <div class="h-6 w-px bg-surface-200"></div>
+                <button
+                    class="px-4 py-2 bg-surface-100 text-surface-700 rounded-lg text-xs font-semibold hover:bg-surface-200 transition-smooth">
+                    Test Workflow
+                </button>
+                <button
+                    class="px-4 py-2 bg-brand-600 text-white rounded-lg text-xs font-semibold hover:bg-brand-700 shadow-sm transition-smooth flex items-center gap-2">
+                    <i class="fa-solid fa-check"></i> Activate
+                </button>
+            </div>
+        </header>
+
+        <!-- Canvas Area -->
+        <div class="flex-1 canvas-bg relative overflow-hidden cursor-grab active:cursor-grabbing">
+
+            <!-- Start Node (Trigger) -->
+            <div class="node" style="top: 150px; left: 100px;">
+                <div class="node-header bg-green-50 border-b-green-100">
+                    <div class="w-8 h-8 rounded bg-green-500 flex items-center justify-center text-white text-xs">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-xs font-bold text-surface-900">Webhook</p>
+                        <p class="text-[10px] text-surface-500">On Form Submit</p>
+                    </div>
+                </div>
+                <div class="p-3">
+                    <div class="flex items-center gap-2 text-[10px] text-surface-400">
+                        <i class="fa-solid fa-link"></i> <span class="truncate">POST /hooks/new-hire</span>
+                    </div>
+                </div>
+                <div class="port port-out"></div>
+            </div>
+
+            <!-- Connection Line 1 -->
+            <div class="connection" style="top: 186px; left: 322px; width: 100px; transform: rotate(0deg);"></div>
+
+            <!-- Action Node 1 (Google Sheets) -->
+            <div class="node" style="top: 150px; left: 420px;">
+                <div class="port port-in"></div>
+                <div class="node-header bg-green-50 border-b-green-100">
+                    <div class="w-8 h-8 rounded bg-green-600 flex items-center justify-center text-white text-xs">
+                        <i class="fa-solid fa-table"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-xs font-bold text-surface-900">Google Sheets</p>
+                        <p class="text-[10px] text-surface-500">Append Row</p>
+                    </div>
+                    <i class="fa-solid fa-circle-check text-green-500 text-xs"></i>
+                </div>
+                <div class="p-3">
+                    <div class="text-[10px] text-surface-500 mb-1">Spreadsheet ID</div>
+                    <div class="bg-surface-100 rounded px-2 py-1 text-[10px] font-mono text-surface-600 truncate">
+                        1BxiM...92lz</div>
+                </div>
+                <div class="port port-out"></div>
+            </div>
+
+            <!-- Connection Line 2 -->
+            <div class="connection" style="top: 186px; left: 642px; width: 80px; transform: rotate(0deg);"></div>
+
+            <!-- Action Node 2 (Slack) -->
+            <div class="node" style="top: 150px; left: 720px;">
+                <div class="port port-in"></div>
+                <div class="node-header bg-purple-50 border-b-purple-100">
+                    <div class="w-8 h-8 rounded bg-purple-600 flex items-center justify-center text-white text-xs">
+                        <i class="fa-brands fa-slack"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-xs font-bold text-surface-900">Slack</p>
+                        <p class="text-[10px] text-surface-500">Send Message</p>
+                    </div>
+                </div>
+                <div class="p-3">
+                    <div class="text-[10px] text-surface-500 mb-1">Channel</div>
+                    <div class="bg-surface-100 rounded px-2 py-1 text-[10px] font-mono text-surface-600">#hr-approvals
+                    </div>
+                </div>
+                <div class="port port-out"></div>
+            </div>
+
+            <!-- Connection Line 3 -->
+            <div class="connection" style="top: 186px; left: 942px; width: 60px; transform: rotate(0deg);"></div>
+
+            <!-- Logic Node (If) -->
+            <div class="node" style="top: 150px; left: 1000px;">
+                <div class="port port-in"></div>
+                <div class="node-header bg-amber-50 border-b-amber-100">
+                    <div class="w-8 h-8 rounded bg-amber-500 flex items-center justify-center text-white text-xs">
+                        <i class="fa-solid fa-code-branch"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-xs font-bold text-surface-900">If / Else</p>
+                        <p class="text-[10px] text-surface-500">Check Department</p>
+                    </div>
+                </div>
+                <div class="p-3">
+                    <div class="text-[10px] text-surface-500">Dep == 'Engineering'</div>
+                </div>
+                <div class="port port-out" style="top: 30%"></div>
+                <div class="port port-out" style="top: 70%"></div>
+            </div>
+
+            <!-- Add Button (Floating) -->
+            <div class="absolute right-8 bottom-8 flex flex-col gap-3">
+                <button
+                    class="w-12 h-12 rounded-full bg-white shadow-lg border border-surface-200 flex items-center justify-center text-surface-600 hover:text-brand-600 transition-smooth plus-button">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </button>
+                <button
+                    class="w-12 h-12 rounded-full bg-brand-600 shadow-lg shadow-brand-500/40 flex items-center justify-center text-white text-lg transition-smooth plus-button">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+
+            <!-- Mini Map (Mockup) -->
+            <div
+                class="absolute left-6 bottom-6 w-48 h-32 bg-white border border-surface-200 rounded-lg shadow-sm p-4 opacity-80 hover:opacity-100 transition-smooth">
+                <div class="w-full h-full bg-surface-50 rounded relative overflow-hidden">
+                    <div class="absolute top-4 left-4 w-8 h-4 bg-surface-300 rounded-sm"></div>
+                    <div class="absolute top-4 left-14 w-8 h-4 bg-surface-300 rounded-sm"></div>
+                    <div class="absolute top-4 left-24 w-8 h-4 bg-surface-300 rounded-sm"></div>
+                    <div class="absolute border-2 border-brand-500 top-2 left-2 w-32 h-12 rounded-sm shadow-sm"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
 </body>
 
 </html>

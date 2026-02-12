@@ -4,310 +4,232 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recruitment Pipeline - Enterprise App</title>
+    <title>Job In Tech — Recruitment Pipeline</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <script src="tailwind-config.js"></script>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        .kanban-board {
-            display: flex;
-            gap: 20px;
-            overflow-x: auto;
-            height: calc(100vh - 160px);
-            padding-bottom: 20px;
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif
         }
 
-        .kanban-column {
-            min-width: 300px;
-            width: 300px;
-            background: #f8fafc;
-            border-radius: var(--radius-md);
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            border: 1px solid #e2e8f0;
+        .glass {
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(20px)
         }
 
-        .column-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-            padding: 0 4px;
+        .transition-smooth {
+            transition: all .3s cubic-bezier(.4, 0, .2, 1)
         }
 
-        .column-title {
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+        .nav-active {
+            position: relative
         }
 
-        .bg-applied {
-            border-top: 3px solid var(--text-muted);
+        .nav-active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 60%;
+            background: linear-gradient(180deg, #10B981, #34D399);
+            border-radius: 0 4px 4px 0
         }
 
-        .bg-screen {
-            border-top: 3px solid var(--info);
-        }
-
-        .bg-interview {
-            border-top: 3px solid var(--warning-icon);
-        }
-
-        .bg-offer {
-            border-top: 3px solid #8b5cf6;
-            /* Keep purple for offer as it differs from info/primary */
-        }
-
-        .bg-hired {
-            border-top: 3px solid var(--success);
-        }
-
-        .candidate-card {
-            background: white;
-            padding: 16px;
-            border-radius: var(--radius-sm);
-            margin-bottom: 12px;
-            box-shadow: var(--shadow-sm);
-            cursor: grab;
-            transition: transform 0.2s, box-shadow 0.2s;
-            border: 1px solid #e2e8f0;
-        }
-
-        .candidate-card:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-            border-color: rgba(59, 130, 246, 0.3);
-        }
-
-        .c-name {
-            font-weight: 600;
-            font-size: 0.95rem;
-            margin-bottom: 4px;
-        }
-
-        .c-role {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
-
-        .c-tags {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .c-tag {
-            font-size: 0.7rem;
-            padding: 2px 8px;
-            border-radius: 4px;
-            background: #f1f5f9;
-            color: var(--text-muted);
-        }
-
-        .c-rating {
-            margin-left: auto;
-            font-size: 0.8rem;
-            color: #fbbf24;
-            display: flex;
-            align-items: center;
-            gap: 2px;
+        .kanban-col {
+            min-height: 500px
         }
     </style>
 </head>
 
-<body>
+<body class="bg-surface-50 font-sans antialiased h-screen overflow-hidden flex">
+    <!-- SIDEBAR -->
+    <aside class="bg-white w-[260px] flex flex-col flex-shrink-0 border-r border-surface-200">
+        <div class="px-6 pt-7 pb-8">
+            <img src="logo_synchro_1770648921387.png" alt="Synchro Logo" class="h-12">
+        </div>
+        <nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mb-3">Main</p>
+            <a href="employee-dashboard.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-house w-5 text-center text-xs"></i>Dashboard</a>
+            <a href="my-requests.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-paper-plane w-5 text-center text-xs"></i>Submit Request</a>
+            <a href="request-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-arrows-spin w-5 text-center text-xs"></i>Request Center</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">HR &
+                Recruitment</p>
+            <a href="recruitment-pipeline.html"
+                class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-50 text-brand-600 font-medium text-sm transition-smooth"><i
+                    class="fa-solid fa-user-plus w-5 text-center text-xs"></i>Recruitment<span
+                    class="ml-auto text-[10px] bg-accent-100 text-accent-600 px-2 py-0.5 rounded-full font-bold">11</span></a>
+            <a href="corporate-health.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-calendar-check w-5 text-center text-xs"></i>Leave Management</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Management &
+                Finance
+            </p>
+            <a href="approval-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-clipboard-check w-5 text-center text-xs"></i>Approvals</a>
+            <a href="workflow-builder.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-diagram-project w-5 text-center text-xs"></i>Workflows</a>
+            <a href="financial-oversight.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-receipt w-5 text-center text-xs"></i>Expense Validation</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Reports</p>
+            <a href="team-performance.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-chart-line w-5 text-center text-xs"></i>Performance</a>
+            <a href="ai-studio.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-wand-magic-sparkles w-5 text-center text-xs"></i>AI Studio</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Admin</p>
+            <a href="audit-logs.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-shield-halved w-5 text-center text-xs"></i>Audit Logs</a>
+            <a href="user-management.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-users-gear w-5 text-center text-xs"></i>User Management</a>
+        </nav>
+    </aside>
 
-    <div class="app-container">
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <header class="top-header">
-                <div class="header-search">
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="text" class="search-input" placeholder="Search candidates...">
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header
+            class="glass h-16 border-b border-surface-200/60 flex items-center justify-between px-6 z-10 flex-shrink-0">
+            <div>
+                <h2 class="text-lg font-bold text-surface-900">Recruitment Pipeline</h2>
+                <p class="text-xs text-surface-500">HR · Screen Candidate · Manage Recruitment</p>
+            </div>
+            <button
+                class="bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-md transition-smooth cursor-pointer"><i
+                    class="fa-solid fa-plus text-xs mr-2"></i>Add Candidate</button>
+        </header>
+        <div class="flex-1 overflow-x-auto overflow-y-hidden px-6 py-6">
+            <div class="flex gap-6 h-full min-w-max">
+                <!-- New CVs -->
+                <div class="w-80 flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-surface-700">New CVs</h3><span
+                            class="bg-surface-200 text-surface-600 text-xs font-bold px-2 py-0.5 rounded-full">5</span>
+                    </div>
+                    <div class="flex-1 bg-surface-100 rounded-xl p-3 space-y-3 overflow-y-auto kanban-col">
+                        <div
+                            class="bg-white p-4 rounded-lg shadow-sm border border-surface-200 hover:shadow-md transition-smooth">
+                            <h4 class="font-bold text-surface-900 text-sm">Alex Chen</h4>
+                            <p class="text-xs text-surface-500 mt-1">Senior Frontend Developer</p>
+                            <div class="mt-3 flex items-center justify-between"><span
+                                    class="text-[10px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded font-medium">New</span><span
+                                    class="text-xs text-surface-400">1d ago</span></div>
+                            <div class="mt-3 flex gap-2"><button
+                                    class="flex-1 py-1.5 text-[10px] font-semibold bg-brand-50 text-brand-600 rounded-md hover:bg-brand-100 transition-smooth cursor-pointer">Screen</button><button
+                                    class="flex-1 py-1.5 text-[10px] font-semibold bg-red-50 text-red-500 rounded-md hover:bg-red-100 transition-smooth cursor-pointer">Reject</button>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white p-4 rounded-lg shadow-sm border border-surface-200 hover:shadow-md transition-smooth">
+                            <h4 class="font-bold text-surface-900 text-sm">Maria Rodriguez</h4>
+                            <p class="text-xs text-surface-500 mt-1">Product Manager</p>
+                            <div class="mt-3 flex items-center justify-between"><span
+                                    class="text-[10px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded font-medium">New</span><span
+                                    class="text-xs text-surface-400">2d ago</span></div>
+                            <div class="mt-3 flex gap-2"><button
+                                    class="flex-1 py-1.5 text-[10px] font-semibold bg-brand-50 text-brand-600 rounded-md hover:bg-brand-100 transition-smooth cursor-pointer">Screen</button><button
+                                    class="flex-1 py-1.5 text-[10px] font-semibold bg-red-50 text-red-500 rounded-md hover:bg-red-100 transition-smooth cursor-pointer">Reject</button>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white p-4 rounded-lg shadow-sm border border-surface-200 hover:shadow-md transition-smooth">
+                            <h4 class="font-bold text-surface-900 text-sm">Youssef B.</h4>
+                            <p class="text-xs text-surface-500 mt-1">DevOps Engineer</p>
+                            <div class="mt-3 flex items-center justify-between"><span
+                                    class="text-[10px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded font-medium">New</span><span
+                                    class="text-xs text-surface-400">3h ago</span></div>
+                            <div class="mt-3 flex gap-2"><button
+                                    class="flex-1 py-1.5 text-[10px] font-semibold bg-brand-50 text-brand-600 rounded-md hover:bg-brand-100 transition-smooth cursor-pointer">Screen</button><button
+                                    class="flex-1 py-1.5 text-[10px] font-semibold bg-red-50 text-red-500 rounded-md hover:bg-red-100 transition-smooth cursor-pointer">Reject</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="user-profile">
-                    <div class="avatar" style="background: var(--accent-main); color: white;">HR</div>
+                <!-- Screening -->
+                <div class="w-80 flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-surface-700">Screening</h3><span
+                            class="bg-amber-100 text-amber-700 text-xs font-bold px-2 py-0.5 rounded-full">3</span>
+                    </div>
+                    <div class="flex-1 bg-surface-100 rounded-xl p-3 space-y-3 overflow-y-auto kanban-col">
+                        <div
+                            class="bg-white p-4 rounded-lg shadow-sm border border-surface-200 hover:shadow-md transition-smooth border-l-4 border-l-amber-400">
+                            <h4 class="font-bold text-surface-900 text-sm">James Wilson</h4>
+                            <p class="text-xs text-surface-500 mt-1">UX Designer</p>
+                            <button
+                                class="mt-3 w-full py-1.5 text-[10px] font-semibold bg-violet-50 text-violet-600 rounded-md hover:bg-violet-100 transition-smooth cursor-pointer">Schedule
+                                Interview</button>
+                        </div>
+                        <div
+                            class="bg-white p-4 rounded-lg shadow-sm border border-surface-200 hover:shadow-md transition-smooth border-l-4 border-l-amber-400">
+                            <h4 class="font-bold text-surface-900 text-sm">Fatima Z.</h4>
+                            <p class="text-xs text-surface-500 mt-1">Backend Developer</p>
+                            <button
+                                class="mt-3 w-full py-1.5 text-[10px] font-semibold bg-violet-50 text-violet-600 rounded-md hover:bg-violet-100 transition-smooth cursor-pointer">Schedule
+                                Interview</button>
+                        </div>
+                    </div>
                 </div>
-            </header>
-
-            <div class="page-content" style="overflow: hidden;">
-                <div class="page-header" style="margin-bottom: 24px;">
-                    <div>
-                        <h1 class="page-title">Recruitment Pipeline</h1>
-                        <p class="page-subtitle">Managing 14 active candidates.</p>
+                <!-- Technical Interview -->
+                <div class="w-80 flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-surface-700">Technical Interview</h3><span
+                            class="bg-violet-100 text-violet-700 text-xs font-bold px-2 py-0.5 rounded-full">2</span>
                     </div>
-                    <button class="btn btn-primary">
-                        <i class="fa-solid fa-plus"></i> Add Candidate
-                    </button>
+                    <div class="flex-1 bg-surface-100 rounded-xl p-3 space-y-3 overflow-y-auto kanban-col">
+                        <div
+                            class="bg-white p-4 rounded-lg shadow-sm border border-surface-200 hover:shadow-md transition-smooth">
+                            <h4 class="font-bold text-surface-900 text-sm">Sarah Connor</h4>
+                            <p class="text-xs text-surface-500 mt-1">Security Engineer</p>
+                            <div class="mt-3 flex items-center justify-between"><span
+                                    class="text-[10px] bg-violet-50 text-violet-600 px-2 py-0.5 rounded font-medium">Technical</span><span
+                                    class="text-xs text-surface-400">Tomorrow 10:00</span></div>
+                        </div>
+                        <div
+                            class="bg-white p-4 rounded-lg shadow-sm border border-surface-200 hover:shadow-md transition-smooth">
+                            <h4 class="font-bold text-surface-900 text-sm">Omar H.</h4>
+                            <p class="text-xs text-surface-500 mt-1">Full Stack Developer</p>
+                            <div class="mt-3 flex items-center justify-between"><span
+                                    class="text-[10px] bg-violet-50 text-violet-600 px-2 py-0.5 rounded font-medium">Technical</span><span
+                                    class="text-xs text-surface-400">Feb 14, 14:00</span></div>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="kanban-board animate-fade-in">
-                    <!-- Applied -->
-                    <div class="kanban-column bg-applied">
-                        <div class="column-header">
-                            <span class="column-title">Applied (4)</span>
-                            <i class="fa-solid fa-ellipsis" style="color: var(--text-muted); cursor: pointer;"></i>
-                        </div>
-
-                        <div class="candidate-card">
-                            <div style="display: flex; align-items: start;">
-                                <div>
-                                    <div class="c-name">Alex Smith</div>
-                                    <div class="c-role">Frontend Dev</div>
-                                </div>
-                            </div>
-                            <div class="c-tags">
-                                <span class="c-tag">React</span>
-                                <span class="c-tag">3y Exp</span>
-                            </div>
-                        </div>
-
-                        <div class="candidate-card">
-                            <div style="display: flex; align-items: start;">
-                                <div>
-                                    <div class="c-name">Maria Garcia</div>
-                                    <div class="c-role">UX Designer</div>
-                                </div>
-                            </div>
-                            <div class="c-tags">
-                                <span class="c-tag">Figma</span>
-                                <span class="c-tag">Portfolio</span>
-                            </div>
+                <!-- Offer Sent -->
+                <div class="w-80 flex flex-col h-full">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-surface-700">Offer Sent</h3><span
+                            class="bg-brand-100 text-brand-700 text-xs font-bold px-2 py-0.5 rounded-full">1</span>
+                    </div>
+                    <div class="flex-1 bg-surface-100 rounded-xl p-3 space-y-3 overflow-y-auto kanban-col">
+                        <div
+                            class="bg-white p-4 rounded-lg shadow-sm border border-surface-200 hover:shadow-md transition-smooth border-l-4 border-l-brand-500">
+                            <h4 class="font-bold text-surface-900 text-sm">Emily Clark</h4>
+                            <p class="text-xs text-surface-500 mt-1">Data Analyst</p>
+                            <div class="mt-3 flex items-center justify-between"><span
+                                    class="text-[10px] bg-brand-50 text-brand-600 px-2 py-0.5 rounded font-medium">Offer
+                                    Drafted</span><span class="text-xs text-surface-400">Awaiting</span></div>
                         </div>
                     </div>
-
-                    <!-- Screening -->
-                    <div class="kanban-column bg-screen">
-                        <div class="column-header">
-                            <span class="column-title">Screening (2)</span>
-                            <i class="fa-solid fa-ellipsis" style="color: var(--text-muted); cursor: pointer;"></i>
-                        </div>
-                        <div class="candidate-card">
-                            <div style="display: flex; align-items: start;">
-                                <div>
-                                    <div class="c-name">James Bond</div>
-                                    <div class="c-role">Security Analyst</div>
-                                </div>
-                            </div>
-                            <div class="c-tags">
-                                <span class="c-tag">CISSP</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Interview -->
-                    <div class="kanban-column bg-interview">
-                        <div class="column-header">
-                            <span class="column-title">Interview (3)</span>
-                            <i class="fa-solid fa-ellipsis" style="color: var(--text-muted); cursor: pointer;"></i>
-                        </div>
-                        <div class="candidate-card">
-                            <div style="display: flex; align-items: start;">
-                                <div>
-                                    <div class="c-name">Sarah Connor</div>
-                                    <div class="c-role">Product Manager</div>
-                                </div>
-                                <div class="c-rating"><i class="fa-solid fa-star"></i> 4.5</div>
-                            </div>
-                            <div class="c-tags">
-                                <span class="c-tag">Agile</span>
-                                <span class="c-tag">Jira</span>
-                            </div>
-                            <div style="margin-top: 8px; font-size: 0.75rem; color: var(--text-muted);">
-                                <i class="fa-regular fa-clock"></i> Tomorrow, 10:00 AM
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Offer -->
-                    <div class="kanban-column bg-offer">
-                        <div class="column-header">
-                            <span class="column-title">Offer Sent (1)</span>
-                            <i class="fa-solid fa-ellipsis" style="color: var(--text-muted); cursor: pointer;"></i>
-                        </div>
-                        <div class="candidate-card" style="border-left: 3px solid #8b5cf6;">
-                            <div style="display: flex; align-items: start;">
-                                <div>
-                                    <div class="c-name">Robert Downey</div>
-                                    <div class="c-role">CTO</div>
-                                </div>
-                            </div>
-                            <div style="margin-top: 8px; font-size: 0.75rem; color: #8b5cf6; font-weight: 500;">
-                                Awaiting response
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Hired -->
-                    <div class="kanban-column bg-hired">
-                        <div class="column-header">
-                            <span class="column-title">Hired (2)</span>
-                            <i class="fa-solid fa-ellipsis" style="color: var(--text-muted); cursor: pointer;"></i>
-                        </div>
-                        <div class="candidate-card" style="opacity: 0.7;">
-                            <div style="display: flex; align-items: start;">
-                                <div>
-                                    <div class="c-name">Natasha R.</div>
-                                    <div class="c-role">HR Specialist</div>
-                                </div>
-                            </div>
-                            <div style="margin-top: 8px; font-size: 0.75rem; color: #10b981; font-weight: 500;">
-                                <i class="fa-solid fa-check"></i> Offer Accepted
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
             </div>
-        </main>
-    </div>
-
-    <script src="script.js"></script>
-    <script>
-        // Simple drag and drop simulation (visual only)
-        const cards = document.querySelectorAll('.candidate-card');
-        const columns = document.querySelectorAll('.kanban-column');
-
-        cards.forEach(card => {
-            card.addEventListener('dragstart', () => {
-                card.classList.add('dragging');
-            });
-            card.addEventListener('dragend', () => {
-                card.classList.remove('dragging');
-            });
-        });
-
-        columns.forEach(column => {
-            column.addEventListener('dragover', e => {
-                e.preventDefault();
-                const afterElement = getDragAfterElement(column, e.clientY);
-                const draggable = document.querySelector('.dragging');
-                if (afterElement == null) {
-                    column.appendChild(draggable);
-                } else {
-                    column.insertBefore(draggable, afterElement);
-                }
-            });
-        });
-
-        function getDragAfterElement(container, y) {
-            const draggableElements = [...container.querySelectorAll('.candidate-card:not(.dragging)')];
-
-            return draggableElements.reduce((closest, child) => {
-                const box = child.getBoundingClientRect();
-                const offset = y - box.top - box.height / 2;
-                if (offset < 0 && offset > closest.offset) {
-                    return { offset: offset, element: child };
-                } else {
-                    return closest;
-                }
-            }, { offset: Number.NEGATIVE_INFINITY }).element;
-        }
-    </script>
+        </div>
+    </main>
 </body>
 
 </html>

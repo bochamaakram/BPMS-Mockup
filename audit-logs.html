@@ -4,144 +4,220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Audit Logs - Enterprise App</title>
+    <title>Job In Tech — Audit Logs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <script src="tailwind-config.js"></script>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        .log-table td {
-            font-family: 'Courier New', monospace;
-            font-size: 0.85rem;
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif
         }
 
-        .action-create {
-            color: var(--success);
+        .glass {
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(20px)
         }
 
-        .action-delete {
-            color: var(--danger);
+        .transition-smooth {
+            transition: all .3s cubic-bezier(.4, 0, .2, 1)
         }
 
-        .action-update {
-            color: var(--warning);
+        .nav-active {
+            position: relative
         }
 
-        .action-login {
-            color: var(--primary-main);
+        .nav-active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 60%;
+            background: linear-gradient(180deg, #10B981, #34D399);
+            border-radius: 0 4px 4px 0
         }
     </style>
 </head>
 
-<body>
+<body class="bg-surface-50 font-sans antialiased h-screen overflow-hidden flex">
+    <aside class="bg-white w-[260px] flex flex-col flex-shrink-0 border-r border-surface-200">
+        <div class="px-6 pt-7 pb-8">
+            <img src="logo_synchro_1770648921387.png" alt="Synchro Logo" class="h-12">
+        </div>
+        <nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mb-3">Main</p>
+            <a href="employee-dashboard.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-house w-5 text-center text-xs"></i>Dashboard</a>
+            <a href="my-requests.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-paper-plane w-5 text-center text-xs"></i>Submit Request</a>
+            <a href="request-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-arrows-spin w-5 text-center text-xs"></i>Request Center</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">HR &
+                Recruitment</p>
+            <a href="recruitment-pipeline.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-user-plus w-5 text-center text-xs"></i>Recruitment</a>
+            <a href="corporate-health.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-calendar-check w-5 text-center text-xs"></i>Leave Management</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Management &
+                Finance
+            </p>
+            <a href="approval-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-clipboard-check w-5 text-center text-xs"></i>Approvals</a>
+            <a href="workflow-builder.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-diagram-project w-5 text-center text-xs"></i>Workflows</a>
+            <a href="financial-oversight.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-receipt w-5 text-center text-xs"></i>Expense Validation</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Reports</p>
+            <a href="team-performance.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-chart-line w-5 text-center text-xs"></i>Performance</a>
+            <a href="ai-studio.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-wand-magic-sparkles w-5 text-center text-xs"></i>AI Studio</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Admin</p>
+            <a href="audit-logs.html"
+                class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-50 text-brand-600 font-medium text-sm transition-smooth"><i
+                    class="fa-solid fa-shield-halved w-5 text-center text-xs"></i>Audit Logs</a>
+            <a href="user-management.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-users-gear w-5 text-center text-xs"></i>User Management</a>
+        </nav>
+    </aside>
 
-    <div class="app-container">
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <header class="top-header">
-                <div style="font-weight: 600; font-size: 1.1rem;">System Audit Trails</div>
-                <div class="user-profile">
-                    <div class="avatar" style="background: var(--primary-dark); color: white;">ADM</div>
-                </div>
-            </header>
-
-            <div class="page-content">
-
-                <div class="card animate-fade-in"
-                    style="padding: 0; overflow: hidden; height: calc(100vh - 140px); display: flex; flex-direction: column;">
-                    <div
-                        style="padding: 16px; border-bottom: 1px solid #f1f5f9; display: flex; gap: 12px; background: #f8fafc;">
-                        <input type="text" class="search-input" placeholder="Search by User, IP, or Action ID..."
-                            style="max-width: 300px;">
-                        <select class="search-input" style="max-width: 150px;">
-                            <option>All Actions</option>
-                            <option>LOGIN</option>
-                            <option>CREATE</option>
-                            <option>UPDATE</option>
-                            <option>DELETE</option>
-                        </select>
-                        <input type="date" class="search-input" style="max-width: 150px;">
-                        <button class="btn btn-secondary" style="margin-left: auto;"><i
-                                class="fa-solid fa-download"></i> Export CSV</button>
-                    </div>
-
-                    <div style="overflow: auto; flex: 1;">
-                        <table class="data-table log-table">
-                            <thead>
-                                <tr style="background: #f8fafc; position: sticky; top: 0;">
-                                    <th>Timestamp</th>
-                                    <th>User</th>
-                                    <th>Role</th>
-                                    <th>Action</th>
-                                    <th>Resource</th>
-                                    <th>IP Address</th>
-                                    <th>Details</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>2024-10-24 14:32:01</td>
-                                    <td>Sarah Connor</td>
-                                    <td>Manager</td>
-                                    <td class="action-update">UPDATE</td>
-                                    <td>REQ-2024-001</td>
-                                    <td>192.168.1.45</td>
-                                    <td>Changed status to APPROVED</td>
-                                </tr>
-                                <tr>
-                                    <td>2024-10-24 14:30:15</td>
-                                    <td>John Doe</td>
-                                    <td>Employee</td>
-                                    <td class="action-login">LOGIN</td>
-                                    <td>AUTH_SESSION</td>
-                                    <td>192.168.1.102</td>
-                                    <td>Successful login via SSO</td>
-                                </tr>
-                                <tr>
-                                    <td>2024-10-24 12:15:00</td>
-                                    <td>Root Admin</td>
-                                    <td>Admin</td>
-                                    <td class="action-create">CREATE</td>
-                                    <td>USER_ID_552</td>
-                                    <td>10.0.0.5</td>
-                                    <td>Created user 'Mike Ross'</td>
-                                </tr>
-                                <tr>
-                                    <td>2024-10-24 11:45:22</td>
-                                    <td>Root Admin</td>
-                                    <td>Admin</td>
-                                    <td class="action-update">UPDATE</td>
-                                    <td>WORKFLOW_EXP_V2</td>
-                                    <td>10.0.0.5</td>
-                                    <td>Modified approval threshold to $500</td>
-                                </tr>
-                                <tr>
-                                    <td>2024-10-24 09:12:44</td>
-                                    <td>David Kim</td>
-                                    <td>Employee</td>
-                                    <td class="action-create">CREATE</td>
-                                    <td>REQ-2024-045</td>
-                                    <td>192.168.1.88</td>
-                                    <td>Submitted 'Expense' request</td>
-                                </tr>
-                                <tr>
-                                    <td>2024-10-23 23:55:10</td>
-                                    <td>System Bot</td>
-                                    <td>System</td>
-                                    <td class="action-delete">DELETE</td>
-                                    <td>LOG_ARCHIVE_OLD</td>
-                                    <td>localhost</td>
-                                    <td>Auto-purged logs > 1 year</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header
+            class="glass h-16 border-b border-surface-200/60 flex items-center justify-between px-6 z-10 flex-shrink-0">
+            <div>
+                <h2 class="text-lg font-bold text-surface-900">Audit Logs</h2>
+                <p class="text-xs text-surface-500">Admin · Configure Audit Trail</p>
             </div>
-        </main>
-    </div>
+            <button
+                class="text-sm font-medium text-brand-600 hover:text-brand-700 flex items-center gap-2 cursor-pointer"><i
+                    class="fa-solid fa-download"></i>Export CSV</button>
+        </header>
 
-    <script src="script.js"></script>
+        <div class="flex-1 overflow-y-auto px-6 py-6">
+            <div class="bg-white rounded-2xl border border-surface-200 shadow-sm overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-surface-50 border-b border-surface-200">
+                        <tr>
+                            <th class="px-6 py-4 text-xs font-semibold text-surface-500 uppercase">Timestamp</th>
+                            <th class="px-6 py-4 text-xs font-semibold text-surface-500 uppercase">User</th>
+                            <th class="px-6 py-4 text-xs font-semibold text-surface-500 uppercase">Action</th>
+                            <th class="px-6 py-4 text-xs font-semibold text-surface-500 uppercase">Resource</th>
+                            <th class="px-6 py-4 text-xs font-semibold text-surface-500 uppercase">IP Address</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-surface-100">
+                        <tr class="hover:bg-surface-50/50 transition-smooth">
+                            <td class="px-6 py-4 text-sm text-surface-500 font-mono">2026-02-12 14:32</td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-2">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-[9px] font-bold">
+                                        AJ</div><span class="text-sm font-medium text-surface-800">Abdellah J.</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4"><span
+                                    class="text-[10px] font-bold bg-brand-50 text-brand-600 px-2 py-1 rounded-full">APPROVED</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-surface-600">Leave Request #042</td>
+                            <td class="px-6 py-4 text-sm text-surface-400 font-mono">192.168.1.15</td>
+                        </tr>
+                        <tr class="hover:bg-surface-50/50 transition-smooth">
+                            <td class="px-6 py-4 text-sm text-surface-500 font-mono">2026-02-12 13:18</td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-2">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-violet-100 flex items-center justify-center text-violet-700 text-[9px] font-bold">
+                                        SK</div><span class="text-sm font-medium text-surface-800">Sarah K.</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4"><span
+                                    class="text-[10px] font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-full">CREATED</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-surface-600">Workflow: New Onboarding</td>
+                            <td class="px-6 py-4 text-sm text-surface-400 font-mono">10.0.0.42</td>
+                        </tr>
+                        <tr class="hover:bg-surface-50/50 transition-smooth">
+                            <td class="px-6 py-4 text-sm text-surface-500 font-mono">2026-02-12 11:05</td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-2">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 text-[9px] font-bold">
+                                        HR</div><span class="text-sm font-medium text-surface-800">HR System</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4"><span
+                                    class="text-[10px] font-bold bg-amber-50 text-amber-600 px-2 py-1 rounded-full">UPDATED</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-surface-600">Candidate: Emily Clark status → Offer Sent
+                            </td>
+                            <td class="px-6 py-4 text-sm text-surface-400 font-mono">System</td>
+                        </tr>
+                        <tr class="hover:bg-surface-50/50 transition-smooth">
+                            <td class="px-6 py-4 text-sm text-surface-500 font-mono">2026-02-12 09:42</td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-2">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-red-100 flex items-center justify-center text-red-700 text-[9px] font-bold">
+                                        MR</div><span class="text-sm font-medium text-surface-800">Maria R.</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4"><span
+                                    class="text-[10px] font-bold bg-red-50 text-red-500 px-2 py-1 rounded-full">REJECTED</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-surface-600">Expense Report #EXP-078</td>
+                            <td class="px-6 py-4 text-sm text-surface-400 font-mono">192.168.1.22</td>
+                        </tr>
+                        <tr class="hover:bg-surface-50/50 transition-smooth">
+                            <td class="px-6 py-4 text-sm text-surface-500 font-mono">2026-02-11 16:30</td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-2">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 text-[9px] font-bold">
+                                        AI</div><span class="text-sm font-medium text-surface-800">AI Agent</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4"><span
+                                    class="text-[10px] font-bold bg-violet-50 text-violet-600 px-2 py-1 rounded-full">SUGGESTED</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-surface-600">Optimization: Batch interview scheduling</td>
+                            <td class="px-6 py-4 text-sm text-surface-400 font-mono">System</td>
+                        </tr>
+                        <tr class="hover:bg-surface-50/50 transition-smooth">
+                            <td class="px-6 py-4 text-sm text-surface-500 font-mono">2026-02-11 14:15</td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-2">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-[9px] font-bold">
+                                        KB</div><span class="text-sm font-medium text-surface-800">Karim B.</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4"><span
+                                    class="text-[10px] font-bold bg-blue-50 text-blue-600 px-2 py-1 rounded-full">SUBMITTED</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-surface-600">Leave Request: Sick Day</td>
+                            <td class="px-6 py-4 text-sm text-surface-400 font-mono">10.0.0.88</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
 </body>
 
 </html>

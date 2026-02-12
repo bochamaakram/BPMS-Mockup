@@ -4,216 +4,225 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team Performance - Enterprise App</title>
+    <title>Job In Tech — Performance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <script src="tailwind-config.js"></script>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        .performance-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 24px;
-            margin-bottom: 24px;
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif
         }
 
-        .chart-placeholder {
-            background: #f8fafc;
-            border-radius: var(--radius-md);
-            height: 250px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            border: 2px dashed #cbd5e1;
+        .glass {
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(20px)
         }
 
-        .member-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
+        .transition-smooth {
+            transition: all .3s cubic-bezier(.4, 0, .2, 1)
         }
 
-        .member-card {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px;
-            border-radius: var(--radius-md);
-            background: #f8fafc;
+        .nav-active {
+            position: relative
         }
 
-        .progress-bar {
-            height: 6px;
-            background: #e2e8f0;
-            border-radius: 99px;
-            overflow: hidden;
-            margin-top: 6px;
-            width: 100px;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: var(--primary-main);
+        .nav-active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 60%;
+            background: linear-gradient(180deg, #10B981, #34D399);
+            border-radius: 0 4px 4px 0
         }
     </style>
 </head>
 
-<body>
+<body class="bg-surface-50 font-sans antialiased h-screen overflow-hidden flex">
+    <aside class="bg-white w-[260px] flex flex-col flex-shrink-0 border-r border-surface-200">
+        <div class="px-6 pt-7 pb-8">
+            <img src="logo_synchro_1770648921387.png" alt="Synchro Logo" class="h-12">
+        </div>
+        <nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mb-3">Main</p>
+            <a href="employee-dashboard.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-house w-5 text-center text-xs"></i>Dashboard</a>
+            <a href="my-requests.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-paper-plane w-5 text-center text-xs"></i>Submit Request</a>
+            <a href="request-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-arrows-spin w-5 text-center text-xs"></i>Request Center</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">HR &
+                Recruitment</p>
+            <a href="recruitment-pipeline.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-user-plus w-5 text-center text-xs"></i>Recruitment</a>
+            <a href="corporate-health.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-calendar-check w-5 text-center text-xs"></i>Leave Management</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Management &
+                Finance
+            </p>
+            <a href="approval-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-clipboard-check w-5 text-center text-xs"></i>Approvals</a>
+            <a href="workflow-builder.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-diagram-project w-5 text-center text-xs"></i>Workflows</a>
+            <a href="financial-oversight.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-receipt w-5 text-center text-xs"></i>Expense Validation</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Reports</p>
+            <a href="team-performance.html"
+                class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-50 text-brand-600 font-medium text-sm transition-smooth"><i
+                    class="fa-solid fa-chart-line w-5 text-center text-xs"></i>Performance</a>
+            <a href="ai-studio.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-wand-magic-sparkles w-5 text-center text-xs"></i>AI Studio</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Admin</p>
+            <a href="audit-logs.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-shield-halved w-5 text-center text-xs"></i>Audit Logs</a>
+            <a href="user-management.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-users-gear w-5 text-center text-xs"></i>User Management</a>
+        </nav>
+    </aside>
 
-    <div class="app-container">
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <header class="top-header">
-                <div class="header-search">
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="text" class="search-input" placeholder="Search team metrics...">
-                </div>
-                <div class="user-profile">
-                    <div class="avatar" style="background: var(--accent-main); color: white;">PM</div>
-                </div>
-            </header>
-
-            <div class="page-content">
-                <div class="page-header">
-                    <div>
-                        <h1 class="page-title">Team Performance</h1>
-                        <p class="page-subtitle">Engineering - Q4 Overview</p>
-                    </div>
-                    <div style="display: flex; gap: 12px;">
-                        <button class="btn btn-secondary"><i class="fa-solid fa-download"></i> Export Report</button>
-                    </div>
-                </div>
-
-                <div class="grid-4" style="margin-bottom: 32px;">
-                    <div class="card stat-card">
-                        <div class="stat-header">
-                            <div class="stat-value">92%</div>
-                            <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">
-                                <i class="fa-solid fa-check-circle"></i>
-                            </div>
-                        </div>
-                        <div class="stat-label">Task Completion Rate</div>
-                        <div class="stat-trend trend-up"><i class="fa-solid fa-arrow-up"></i> 5% vs last month</div>
-                    </div>
-
-                    <div class="card stat-card">
-                        <div class="stat-header">
-                            <div class="stat-value">42</div>
-                            <div class="stat-icon"
-                                style="background: rgba(59, 130, 246, 0.1); color: var(--primary-main);">
-                                <i class="fa-solid fa-code-branch"></i>
-                            </div>
-                        </div>
-                        <div class="stat-label">Active Projects</div>
-                    </div>
-
-                    <div class="card stat-card">
-                        <div class="stat-header">
-                            <div class="stat-value">4.8</div>
-                            <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">
-                                <i class="fa-solid fa-star"></i>
-                            </div>
-                        </div>
-                        <div class="stat-label">Avg. Satisfaction</div>
-                    </div>
-
-                    <div class="card stat-card">
-                        <div class="stat-header">
-                            <div class="stat-value">12h</div>
-                            <div class="stat-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--danger);">
-                                <i class="fa-solid fa-stopwatch"></i>
-                            </div>
-                        </div>
-                        <div class="stat-label">Avg. Turnaround</div>
-                        <div class="stat-trend trend-down"><i class="fa-solid fa-arrow-down"></i> 2h faster</div>
-                    </div>
-                </div>
-
-                <div class="performance-grid animate-fade-in">
-                    <div class="card">
-                        <h3 style="margin-bottom: 24px;">Productivity Trends</h3>
-                        <div class="chart-placeholder">
-                            <i class="fa-solid fa-chart-area" style="font-size: 3rem; margin-bottom: 12px;"></i>
-                            <span>[Chart: Weekly Velocity vs Capacity]</span>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <h3 style="margin-bottom: 24px;">Project Status</h3>
-                        <div style="display: flex; flex-direction: column; gap: 20px;">
-                            <div>
-                                <div
-                                    style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px;">
-                                    <span>Project Alpha</span>
-                                    <span style="font-weight: 600;">75%</span>
-                                </div>
-                                <div class="progress-bar" style="width: 100%;">
-                                    <div class="progress-fill" style="width: 75%;"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div
-                                    style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px;">
-                                    <span>Website Redesign</span>
-                                    <span style="font-weight: 600;">30%</span>
-                                </div>
-                                <div class="progress-bar" style="width: 100%;">
-                                    <div class="progress-fill" style="width: 30%; background: var(--warning);"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div
-                                    style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px;">
-                                    <span>Mobile App</span>
-                                    <span style="font-weight: 600;">90%</span>
-                                </div>
-                                <div class="progress-bar" style="width: 100%;">
-                                    <div class="progress-fill" style="width: 90%; background: var(--success);"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card animate-fade-in">
-                    <h3 style="margin-bottom: 24px;">Team Members</h3>
-                    <div class="grid-3">
-                        <div class="member-card">
-                            <div class="avatar" style="width: 32px; height: 32px; font-size: 0.8rem;">JD</div>
-                            <div>
-                                <div style="font-weight: 600; font-size: 0.9rem;">John Doe</div>
-                                <div style="font-size: 0.75rem; color: var(--text-muted);">Senior Dev</div>
-                            </div>
-                            <span class="status-badge status-approved" style="margin-left: auto;">Online</span>
-                        </div>
-                        <div class="member-card">
-                            <div class="avatar"
-                                style="width: 32px; height: 32px; font-size: 0.8rem; background: #f0f9ff; color: #0284c7;">
-                                AC</div>
-                            <div>
-                                <div style="font-weight: 600; font-size: 0.9rem;">Alice Cooper</div>
-                                <div style="font-size: 0.75rem; color: var(--text-muted);">Designer</div>
-                            </div>
-                            <span class="status-badge status-pending" style="margin-left: auto;">Away</span>
-                        </div>
-                        <div class="member-card">
-                            <div class="avatar"
-                                style="width: 32px; height: 32px; font-size: 0.8rem; background: #fef2f2; color: #dc2626;">
-                                Bob</div>
-                            <div>
-                                <div style="font-weight: 600; font-size: 0.9rem;">Bob Smith</div>
-                                <div style="font-size: 0.75rem; color: var(--text-muted);">QA Lead</div>
-                            </div>
-                            <span class="status-badge status-approved" style="margin-left: auto;">In Meeting</span>
-                        </div>
-                    </div>
-                </div>
-
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header
+            class="glass h-16 border-b border-surface-200/60 flex items-center justify-between px-6 z-10 flex-shrink-0">
+            <div>
+                <h2 class="text-lg font-bold text-surface-900">Team Performance</h2>
+                <p class="text-xs text-surface-500">Observer · View Reports & Analytics</p>
             </div>
-        </main>
-    </div>
+            <button
+                class="text-sm font-medium text-brand-600 hover:text-brand-700 flex items-center gap-2 cursor-pointer"><i
+                    class="fa-solid fa-download"></i>Export PDF</button>
+        </header>
 
-    <script src="script.js"></script>
+        <div class="flex-1 overflow-y-auto px-6 py-6">
+            <div class="grid grid-cols-4 gap-5 mb-8">
+                <div class="bg-white rounded-2xl p-5 border border-surface-200 shadow-sm">
+                    <p class="text-sm text-surface-500 mb-1">Avg Time-to-Hire</p>
+                    <h3 class="text-2xl font-bold text-surface-900 font-mono">18<span class="text-sm">d</span></h3><span
+                        class="text-xs text-brand-500"><i class="fa-solid fa-arrow-down text-[8px]"></i> -3d from last
+                        quarter</span>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-surface-200 shadow-sm">
+                    <p class="text-sm text-surface-500 mb-1">Positions Filled</p>
+                    <h3 class="text-2xl font-bold text-surface-900 font-mono">42</h3><span
+                        class="text-xs text-surface-400">YTD 2026</span>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-surface-200 shadow-sm">
+                    <p class="text-sm text-surface-500 mb-1">Candidate NPS</p>
+                    <h3 class="text-2xl font-bold text-brand-500 font-mono">8.7<span class="text-sm">/10</span></h3>
+                    <span class="text-xs text-brand-500">Excellent</span>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-surface-200 shadow-sm">
+                    <p class="text-sm text-surface-500 mb-1">Offer Acceptance</p>
+                    <h3 class="text-2xl font-bold text-surface-900 font-mono">92<span class="text-sm">%</span></h3><span
+                        class="text-xs text-brand-500"><i class="fa-solid fa-arrow-up text-[8px]"></i> +5% vs Q3</span>
+                </div>
+            </div>
+
+            <!-- Chart: Hiring by Department -->
+            <div class="bg-white p-6 rounded-2xl border border-surface-200 shadow-sm mb-8">
+                <h3 class="font-bold text-surface-900 mb-6">Hires by Department (Q1 2026)</h3>
+                <div class="h-48 border-b border-surface-100 flex items-end justify-between px-4 gap-4">
+                    <div class="flex-1 bg-surface-50 rounded-t-lg h-full flex flex-col justify-end">
+                        <div class="bg-blue-400 w-full rounded-t-lg transition-all" style="height:70%"></div><span
+                            class="text-xs text-surface-500 text-center mt-2">Engineering</span>
+                    </div>
+                    <div class="flex-1 bg-surface-50 rounded-t-lg h-full flex flex-col justify-end">
+                        <div class="bg-violet-400 w-full rounded-t-lg transition-all" style="height:30%"></div><span
+                            class="text-xs text-surface-500 text-center mt-2">Design</span>
+                    </div>
+                    <div class="flex-1 bg-surface-50 rounded-t-lg h-full flex flex-col justify-end">
+                        <div class="bg-brand-400 w-full rounded-t-lg transition-all" style="height:40%"></div><span
+                            class="text-xs text-surface-500 text-center mt-2">Product</span>
+                    </div>
+                    <div class="flex-1 bg-surface-50 rounded-t-lg h-full flex flex-col justify-end">
+                        <div class="bg-amber-400 w-full rounded-t-lg transition-all" style="height:20%"></div><span
+                            class="text-xs text-surface-500 text-center mt-2">Marketing</span>
+                    </div>
+                    <div class="flex-1 bg-surface-50 rounded-t-lg h-full flex flex-col justify-end">
+                        <div class="bg-red-400 w-full rounded-t-lg transition-all" style="height:15%"></div><span
+                            class="text-xs text-surface-500 text-center mt-2">Operations</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Members Performance -->
+            <div class="bg-white rounded-2xl border border-surface-200 shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-surface-100">
+                    <h3 class="font-semibold text-surface-900">HR Team Performance</h3>
+                </div>
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-surface-50 border-b border-surface-200">
+                        <tr>
+                            <th class="px-6 py-3 text-xs font-semibold text-surface-500 uppercase">Team Member</th>
+                            <th class="px-6 py-3 text-xs font-semibold text-surface-500 uppercase">Hires</th>
+                            <th class="px-6 py-3 text-xs font-semibold text-surface-500 uppercase">Avg TTH</th>
+                            <th class="px-6 py-3 text-xs font-semibold text-surface-500 uppercase">Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-surface-100">
+                        <tr class="hover:bg-surface-50/50">
+                            <td class="px-6 py-3">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-xs font-bold">
+                                        AJ</div><span class="text-sm font-medium text-surface-800">Abdellah J.</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-3 text-sm font-mono text-surface-700">14</td>
+                            <td class="px-6 py-3 text-sm font-mono text-surface-700">16d</td>
+                            <td class="px-6 py-3"><span
+                                    class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded">⭐ 9.2</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-surface-50/50">
+                            <td class="px-6 py-3">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-violet-100 flex items-center justify-center text-violet-700 text-xs font-bold">
+                                        LM</div><span class="text-sm font-medium text-surface-800">Leila M.</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-3 text-sm font-mono text-surface-700">12</td>
+                            <td class="px-6 py-3 text-sm font-mono text-surface-700">19d</td>
+                            <td class="px-6 py-3"><span
+                                    class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded">⭐ 8.8</span>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-surface-50/50">
+                            <td class="px-6 py-3">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 text-xs font-bold">
+                                        NK</div><span class="text-sm font-medium text-surface-800">Nadia K.</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-3 text-sm font-mono text-surface-700">16</td>
+                            <td class="px-6 py-3 text-sm font-mono text-surface-700">15d</td>
+                            <td class="px-6 py-3"><span
+                                    class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded">⭐ 9.5</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
 </body>
 
 </html>

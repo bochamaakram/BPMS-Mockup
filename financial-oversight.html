@@ -4,191 +4,229 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Financial Oversight - Enterprise App</title>
+    <title>Job In Tech — Expense Validation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <script src="tailwind-config.js"></script>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        .budget-card {
-            background: white;
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid #e2e8f0;
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif
         }
 
-        .budget-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
+        .glass {
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(20px)
+        }
+
+        .transition-smooth {
+            transition: all .3s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        .nav-active {
+            position: relative
+        }
+
+        .nav-active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 60%;
+            background: linear-gradient(180deg, #10B981, #34D399);
+            border-radius: 0 4px 4px 0
+        }
+
+        .chart-bar {
+            transition: height .8s ease
         }
     </style>
 </head>
 
-<body>
+<body class="bg-surface-50 font-sans antialiased h-screen overflow-hidden flex">
+    <aside class="bg-white w-[260px] flex flex-col flex-shrink-0 border-r border-surface-200">
+        <div class="px-6 pt-7 pb-8">
+            <img src="logo_synchro_1770648921387.png" alt="Synchro Logo" class="h-12">
+        </div>
+        <nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mb-3">Main</p>
+            <a href="employee-dashboard.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-house w-5 text-center text-xs"></i>Dashboard</a>
+            <a href="my-requests.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-paper-plane w-5 text-center text-xs"></i>Submit Request</a>
+            <a href="request-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-arrows-spin w-5 text-center text-xs"></i>Request Center</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">HR &
+                Recruitment</p>
+            <a href="recruitment-pipeline.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-user-plus w-5 text-center text-xs"></i>Recruitment</a>
+            <a href="corporate-health.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-calendar-check w-5 text-center text-xs"></i>Leave Management</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Management &
+                Finance
+            </p>
+            <a href="approval-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-clipboard-check w-5 text-center text-xs"></i>Approvals</a>
+            <a href="workflow-builder.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-diagram-project w-5 text-center text-xs"></i>Workflows</a>
+            <a href="financial-oversight.html"
+                class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-50 text-brand-600 font-medium text-sm transition-smooth"><i
+                    class="fa-solid fa-receipt w-5 text-center text-xs"></i>Expense Validation</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Reports</p>
+            <a href="team-performance.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-chart-line w-5 text-center text-xs"></i>Performance</a>
+            <a href="ai-studio.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-wand-magic-sparkles w-5 text-center text-xs"></i>AI Studio</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Admin</p>
+            <a href="audit-logs.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-shield-halved w-5 text-center text-xs"></i>Audit Logs</a>
+            <a href="user-management.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-users-gear w-5 text-center text-xs"></i>User Management</a>
+        </nav>
+    </aside>
 
-    <div class="app-container">
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <header class="top-header">
-                <div class="header-search">
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="text" class="search-input" placeholder="Search budgets, transactions...">
-                </div>
-                <div class="user-profile">
-                    <div class="avatar" style="background: var(--accent-main); color: white;">CF</div>
-                </div>
-            </header>
-
-            <div class="page-content">
-                <div class="page-header">
-                    <div>
-                        <h1 class="page-title">Financial Oversight</h1>
-                        <p class="page-subtitle">Q4 Budget Monitoring - Fiscal Year 2024</p>
-                    </div>
-                </div>
-
-                <div class="grid-4 animate-fade-in" style="margin-bottom: 32px;">
-                    <div class="card stat-card">
-                        <div class="stat-header">
-                            <div class="stat-value">$1.2M</div>
-                            <div class="stat-icon"
-                                style="background: var(--primary-surface); color: var(--primary-main);">
-                                <i class="fa-solid fa-wallet"></i>
-                            </div>
-                        </div>
-                        <div class="stat-label">Total Budget (Q4)</div>
-                    </div>
-
-                    <div class="card stat-card">
-                        <div class="stat-header">
-                            <div class="stat-value">$840k</div>
-                            <div class="stat-icon" style="background: var(--warning-bg); color: var(--warning);">
-                                <i class="fa-solid fa-money-bill-wave"></i>
-                            </div>
-                        </div>
-                        <div class="stat-label">Actual Spend</div>
-                        <div class="stat-trend trend-up"><i class="fa-solid fa-arrow-up"></i> 70% utilized</div>
-                    </div>
-
-                    <div class="card stat-card">
-                        <div class="stat-header">
-                            <div class="stat-value">$360k</div>
-                            <div class="stat-icon" style="background: var(--success-bg); color: var(--success);">
-                                <i class="fa-solid fa-piggy-bank"></i>
-                            </div>
-                        </div>
-                        <div class="stat-label">Remaining</div>
-                    </div>
-
-                    <div class="card stat-card">
-                        <div class="stat-header">
-                            <div class="stat-value">12</div>
-                            <div class="stat-icon" style="background: var(--danger-bg); color: var(--danger);">
-                                <i class="fa-solid fa-triangle-exclamation"></i>
-                            </div>
-                        </div>
-                        <div class="stat-label">Pending Approval > $5k</div>
-                    </div>
-                </div>
-
-                <div class="grid-2 animate-fade-in" style="margin-bottom: 24px;">
-                    <div class="budget-card">
-                        <div class="budget-header">
-                            <h3>Department Budget Utilization</h3>
-                        </div>
-                        <div style="display: flex; flex-direction: column; gap: 24px;">
-                            <div>
-                                <div
-                                    style="display: flex; justify-content: space-between; font-weight: 500; font-size: 0.95rem; margin-bottom: 8px;">
-                                    <span>Engineering</span>
-                                    <span>$450k / $600k</span>
-                                </div>
-                                <div class="progress-bar" style="width: 100%; height: 10px;">
-                                    <div class="progress-fill" style="width: 75%; background: var(--primary-main);">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div>
-                                <div
-                                    style="display: flex; justify-content: space-between; font-weight: 500; font-size: 0.95rem; margin-bottom: 8px;">
-                                    <span>Marketing</span>
-                                    <span>$280k / $300k</span>
-                                </div>
-                                <div class="progress-bar" style="width: 100%; height: 10px;">
-                                    <div class="progress-fill" style="width: 93%; background: var(--warning);"></div>
-                                </div>
-                            </div>
-
-                            <div>
-                                <div
-                                    style="display: flex; justify-content: space-between; font-weight: 500; font-size: 0.95rem; margin-bottom: 8px;">
-                                    <span>Sales</span>
-                                    <span>$90k / $200k</span>
-                                </div>
-                                <div class="progress-bar" style="width: 100%; height: 10px;">
-                                    <div class="progress-fill" style="width: 45%; background: var(--success);"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="budget-card">
-                        <div class="budget-header">
-                            <h3>High-Value Expense Requests</h3>
-                            <a href="#" style="color: var(--primary-main); font-size: 0.9rem;">View All</a>
-                        </div>
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th
-                                        style="text-transform: uppercase; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; border-bottom: 2px solid #e2e8f0;">
-                                        Item</th>
-                                    <th
-                                        style="text-transform: uppercase; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; border-bottom: 2px solid #e2e8f0;">
-                                        Dept</th>
-                                    <th
-                                        style="text-transform: uppercase; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; border-bottom: 2px solid #e2e8f0;">
-                                        Amount</th>
-                                    <th
-                                        style="text-transform: uppercase; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; border-bottom: 2px solid #e2e8f0;">
-                                        Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Server Upgrade</td>
-                                    <td>Eng</td>
-                                    <td>$12,500</td>
-                                    <td><button class="btn btn-primary"
-                                            style="padding: 4px 12px; font-size: 0.75rem;">Review</button></td>
-                                </tr>
-                                <tr>
-                                    <td>Q4 Ad Campaign</td>
-                                    <td>Mkt</td>
-                                    <td>$45,000</td>
-                                    <td><button class="btn btn-primary"
-                                            style="padding: 4px 12px; font-size: 0.75rem;">Review</button></td>
-                                </tr>
-                                <tr>
-                                    <td>Team Offsite</td>
-                                    <td>HR</td>
-                                    <td>$8,200</td>
-                                    <td><button class="btn btn-primary"
-                                            style="padding: 4px 12px; font-size: 0.75rem;">Review</button></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header
+            class="glass h-16 border-b border-surface-200/60 flex items-center justify-between px-6 z-10 flex-shrink-0">
+            <div>
+                <h2 class="text-lg font-bold text-surface-900">Expense Validation</h2>
+                <p class="text-xs text-surface-500">Finance · Validate Expenses</p>
             </div>
-        </main>
-    </div>
+            <button
+                class="text-sm font-medium text-brand-600 hover:text-brand-700 flex items-center gap-2 cursor-pointer"><i
+                    class="fa-solid fa-download"></i>Export Report</button>
+        </header>
 
-    <script src="script.js"></script>
+        <div class="flex-1 overflow-y-auto px-6 py-6">
+            <div class="grid grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-2xl border border-surface-200 shadow-sm">
+                    <p class="text-sm text-surface-500 mb-1">Total Expenses (YTD)</p>
+                    <h3 class="text-2xl font-bold text-surface-900 font-mono">$245,800</h3>
+                    <span class="text-xs text-brand-500 font-semibold mt-1 flex items-center gap-1"><i
+                            class="fa-solid fa-arrow-down text-[8px]"></i>-12% vs last year</span>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-surface-200 shadow-sm">
+                    <p class="text-sm text-surface-500 mb-1">Pending Validation</p>
+                    <h3 class="text-2xl font-bold text-amber-500 font-mono">$18,450</h3>
+                    <span class="text-xs text-surface-400 mt-1">4 reports awaiting</span>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-surface-200 shadow-sm">
+                    <p class="text-sm text-surface-500 mb-1">Approved This Month</p>
+                    <h3 class="text-2xl font-bold text-brand-500 font-mono">$32,100</h3>
+                    <span class="text-xs text-surface-400 mt-1">12 reports</span>
+                </div>
+            </div>
+
+            <!-- Expense Chart -->
+            <div class="bg-white p-6 rounded-2xl border border-surface-200 shadow-sm mb-8">
+                <h3 class="font-bold text-surface-900 mb-6">Expense by Department</h3>
+                <div class="h-48 border-b border-surface-100 flex items-end justify-between px-4 gap-4">
+                    <div class="flex-1 bg-surface-50 rounded-t-lg relative group h-full flex flex-col justify-end">
+                        <div class="chart-bar bg-blue-400 group-hover:bg-blue-500 w-full rounded-t-lg"
+                            style="height:65%"></div><span
+                            class="text-xs text-surface-500 text-center mt-2">Engineering</span>
+                    </div>
+                    <div class="flex-1 bg-surface-50 rounded-t-lg relative group h-full flex flex-col justify-end">
+                        <div class="chart-bar bg-violet-400 group-hover:bg-violet-500 w-full rounded-t-lg"
+                            style="height:35%"></div><span
+                            class="text-xs text-surface-500 text-center mt-2">Design</span>
+                    </div>
+                    <div class="flex-1 bg-surface-50 rounded-t-lg relative group h-full flex flex-col justify-end">
+                        <div class="chart-bar bg-brand-400 group-hover:bg-brand-500 w-full rounded-t-lg"
+                            style="height:45%"></div><span class="text-xs text-surface-500 text-center mt-2">HR</span>
+                    </div>
+                    <div class="flex-1 bg-surface-50 rounded-t-lg relative group h-full flex flex-col justify-end">
+                        <div class="chart-bar bg-amber-400 group-hover:bg-amber-500 w-full rounded-t-lg"
+                            style="height:25%"></div><span
+                            class="text-xs text-surface-500 text-center mt-2">Marketing</span>
+                    </div>
+                    <div class="flex-1 bg-surface-50 rounded-t-lg relative group h-full flex flex-col justify-end">
+                        <div class="chart-bar bg-red-400 group-hover:bg-red-500 w-full rounded-t-lg" style="height:15%">
+                        </div><span class="text-xs text-surface-500 text-center mt-2">Finance</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Expense Reports -->
+            <div class="bg-white rounded-2xl border border-surface-200 shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-surface-100">
+                    <h3 class="font-semibold text-surface-900">Pending Expense Reports</h3>
+                </div>
+                <div class="divide-y divide-surface-100">
+                    <div class="flex items-center justify-between px-6 py-4 hover:bg-surface-50/60 transition-smooth">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-xs font-bold">
+                                MR</div>
+                            <div>
+                                <p class="text-sm font-medium text-surface-800">ReactConf 2026</p>
+                                <p class="text-xs text-surface-400">Maria R. · Product Manager</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-bold text-surface-900 font-mono">$2,450</span>
+                            <button
+                                class="px-3 py-1.5 text-xs font-semibold bg-brand-50 text-brand-600 rounded-lg hover:bg-brand-100 transition-smooth cursor-pointer">Approve</button>
+                            <button
+                                class="px-3 py-1.5 text-xs font-semibold bg-red-50 text-red-500 rounded-lg hover:bg-red-100 transition-smooth cursor-pointer">Reject</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between px-6 py-4 hover:bg-surface-50/60 transition-smooth">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-violet-100 flex items-center justify-center text-violet-700 text-xs font-bold">
+                                AC</div>
+                            <div>
+                                <p class="text-sm font-medium text-surface-800">Team Building — Engineering</p>
+                                <p class="text-xs text-surface-400">Alex C. · Tech Lead</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-bold text-surface-900 font-mono">$5,200</span>
+                            <button
+                                class="px-3 py-1.5 text-xs font-semibold bg-brand-50 text-brand-600 rounded-lg hover:bg-brand-100 transition-smooth cursor-pointer">Approve</button>
+                            <button
+                                class="px-3 py-1.5 text-xs font-semibold bg-red-50 text-red-500 rounded-lg hover:bg-red-100 transition-smooth cursor-pointer">Reject</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between px-6 py-4 hover:bg-surface-50/60 transition-smooth">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 text-xs font-bold">
+                                KB</div>
+                            <div>
+                                <p class="text-sm font-medium text-surface-800">Remote Office Supplies</p>
+                                <p class="text-xs text-surface-400">Karim B. · Developer</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-bold text-surface-900 font-mono">$380</span>
+                            <button
+                                class="px-3 py-1.5 text-xs font-semibold bg-brand-50 text-brand-600 rounded-lg hover:bg-brand-100 transition-smooth cursor-pointer">Approve</button>
+                            <button
+                                class="px-3 py-1.5 text-xs font-semibold bg-red-50 text-red-500 rounded-lg hover:bg-red-100 transition-smooth cursor-pointer">Reject</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
 </body>
 
 </html>

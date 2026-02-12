@@ -4,179 +4,264 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Management - Enterprise App</title>
+    <title>Job In Tech — User Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <script src="tailwind-config.js"></script>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        .role-badge {
-            padding: 4px 10px;
-            border-radius: 99px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif
         }
 
-        .role-admin {
-            background: var(--primary-surface);
-            color: var(--primary-main);
+        .glass {
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(20px)
         }
 
-        .role-manager {
-            background: var(--danger-bg);
-            color: var(--danger);
+        .transition-smooth {
+            transition: all .3s cubic-bezier(.4, 0, .2, 1)
         }
 
-        .role-employee {
-            background: var(--bg-body);
-            color: var(--text-muted);
+        .card-hover {
+            transition: transform .25s ease, box-shadow .25s ease
         }
 
-        .role-finance {
-            background: var(--success-bg);
-            color: var(--success);
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .1)
+        }
+
+        .nav-active {
+            position: relative
+        }
+
+        .nav-active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 60%;
+            background: linear-gradient(180deg, #10B981, #34D399);
+            border-radius: 0 4px 4px 0
         }
     </style>
 </head>
 
-<body>
+<body class="bg-surface-50 font-sans antialiased h-screen overflow-hidden flex">
+    <aside class="bg-white w-[260px] flex flex-col flex-shrink-0 border-r border-surface-200">
+        <div class="px-6 pt-7 pb-8">
+            <img src="logo_synchro_1770648921387.png" alt="Synchro Logo" class="h-12">
+        </div>
+        <nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mb-3">Main</p>
+            <a href="employee-dashboard.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-house w-5 text-center text-xs"></i>Dashboard</a>
+            <a href="my-requests.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-paper-plane w-5 text-center text-xs"></i>Submit Request</a>
+            <a href="request-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-arrows-spin w-5 text-center text-xs"></i>Request Center</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">HR &
+                Recruitment</p>
+            <a href="recruitment-pipeline.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-user-plus w-5 text-center text-xs"></i>Recruitment</a>
+            <a href="corporate-health.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-calendar-check w-5 text-center text-xs"></i>Leave Management</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Management &
+                Finance
+            </p>
+            <a href="approval-center.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-clipboard-check w-5 text-center text-xs"></i>Approvals</a>
+            <a href="workflow-builder.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-diagram-project w-5 text-center text-xs"></i>Workflows</a>
+            <a href="financial-oversight.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-receipt w-5 text-center text-xs"></i>Expense Validation</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Reports</p>
+            <a href="team-performance.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-chart-line w-5 text-center text-xs"></i>Performance</a>
+            <a href="ai-studio.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-wand-magic-sparkles w-5 text-center text-xs"></i>AI Studio</a>
+            <p class="px-3 text-[10px] uppercase tracking-[.15em] text-surface-400 font-semibold mt-6 mb-3">Admin</p>
+            <a href="audit-logs.html"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-surface-600 hover:bg-surface-50 text-sm transition-smooth"><i
+                    class="fa-solid fa-shield-halved w-5 text-center text-xs"></i>Audit Logs</a>
+            <a href="user-management.html"
+                class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-50 text-brand-600 font-medium text-sm transition-smooth"><i
+                    class="fa-solid fa-users-gear w-5 text-center text-xs"></i>User Management</a>
+        </nav>
+    </aside>
 
-    <div class="app-container">
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <header class="top-header">
-                <div class="header-search">
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="text" class="search-input" placeholder="Search users by name, email, or role...">
-                </div>
-                <div class="user-profile">
-                    <div class="avatar" style="background: var(--primary-main); color: white;">AD</div>
-                </div>
-            </header>
-
-            <div class="page-content">
-                <div class="page-header">
-                    <div>
-                        <h1 class="page-title">User Management</h1>
-                        <p class="page-subtitle">Manage system access and permissions.</p>
-                    </div>
-                    <button class="btn btn-primary" style="font-size: 0.9rem;">
-                        <i class="fa-solid fa-plus"></i> Add User
-                    </button>
-                </div>
-
-                <div class="card animate-fade-in" style="padding: 0; overflow: hidden;">
-                    <table class="data-table">
-                        <thead>
-                            <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
-                                <th
-                                    style="text-transform: uppercase; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em;">
-                                    Name</th>
-                                <th
-                                    style="text-transform: uppercase; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em;">
-                                    Email</th>
-                                <th
-                                    style="text-transform: uppercase; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em;">
-                                    Role</th>
-                                <th
-                                    style="text-transform: uppercase; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em;">
-                                    Status</th>
-                                <th
-                                    style="text-transform: uppercase; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em;">
-                                    Last Login</th>
-                                <th
-                                    style="text-align: right; text-transform: uppercase; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em;">
-                                    Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>
-                                    <div style="display: flex; align-items: center; gap: 12px;">
-                                        <div class="avatar" style="width: 32px; height: 32px; font-size: 0.8rem;">SC
-                                        </div>
-                                        <div style="font-weight: 500;">Sarah Connor</div>
-                                    </div>
-                                </td>
-                                <td>sarah@enterprise.com</td>
-                                <td><span class="role-badge role-manager">Manager</span></td>
-                                <td><span class="status-badge status-approved">Active</span></td>
-                                <td>2 hours ago</td>
-                                <td style="text-align: right;">
-                                    <i class="fa-solid fa-ellipsis-vertical"
-                                        style="color: var(--text-muted); cursor: pointer; padding: 8px;"></i>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div style="display: flex; align-items: center; gap: 12px;">
-                                        <div class="avatar"
-                                            style="width: 32px; height: 32px; font-size: 0.8rem; background: #fef3c7; color: #d97706;">
-                                            JD</div>
-                                        <div style="font-weight: 500;">John Doe</div>
-                                    </div>
-                                </td>
-                                <td>john@enterprise.com</td>
-                                <td><span class="role-badge role-employee">Employee</span></td>
-                                <td><span class="status-badge status-approved">Active</span></td>
-                                <td>Yesterday</td>
-                                <td style="text-align: right;">
-                                    <i class="fa-solid fa-ellipsis-vertical"
-                                        style="color: var(--text-muted); cursor: pointer; padding: 8px;"></i>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div style="display: flex; align-items: center; gap: 12px;">
-                                        <div class="avatar"
-                                            style="width: 32px; height: 32px; font-size: 0.8rem; background: #e0e7ff; color: #4338ca;">
-                                            MK</div>
-                                        <div style="font-weight: 500;">Mike Ross</div>
-                                    </div>
-                                </td>
-                                <td>mike@enterprise.com</td>
-                                <td><span class="role-badge role-finance">Finance</span></td>
-                                <td><span class="status-badge status-pending">Invited</span></td>
-                                <td>Never</td>
-                                <td style="text-align: right;">
-                                    <i class="fa-solid fa-ellipsis-vertical"
-                                        style="color: var(--text-muted); cursor: pointer; padding: 8px;"></i>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div style="display: flex; align-items: center; gap: 12px;">
-                                        <div class="avatar"
-                                            style="width: 32px; height: 32px; font-size: 0.8rem; background: #fee2e2; color: #b91c1c;">
-                                            RO</div>
-                                        <div style="font-weight: 500;">Root Admin</div>
-                                    </div>
-                                </td>
-                                <td>admin@enterprise.com</td>
-                                <td><span class="role-badge role-admin">Admin</span></td>
-                                <td><span class="status-badge status-approved">Active</span></td>
-                                <td>Just now</td>
-                                <td style="text-align: right;">
-                                    <i class="fa-solid fa-ellipsis-vertical"
-                                        style="color: var(--text-muted); cursor: pointer; padding: 8px;"></i>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <div
-                        style="padding: 16px; border-top: 1px solid #f1f5f9; display: flex; justify-content: flex-end; gap: 8px;">
-                        <button class="btn btn-secondary"
-                            style="padding: 6px 12px; font-size: 0.85rem;">Previous</button>
-                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;">Next</button>
-                    </div>
-                </div>
-
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header
+            class="glass h-16 border-b border-surface-200/60 flex items-center justify-between px-6 z-10 flex-shrink-0">
+            <div>
+                <h2 class="text-lg font-bold text-surface-900">User Management</h2>
+                <p class="text-xs text-surface-500">Admin · Manage Users & Roles</p>
             </div>
-        </main>
-    </div>
+            <button
+                class="bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-md transition-smooth cursor-pointer"><i
+                    class="fa-solid fa-user-plus text-xs mr-2"></i>Add User</button>
+        </header>
 
-    <script src="script.js"></script>
+        <div class="flex-1 overflow-y-auto px-6 py-6">
+            <div class="grid grid-cols-3 gap-5">
+                <!-- User Card 1 -->
+                <div class="card-hover bg-white rounded-2xl border border-surface-200 shadow-sm p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-blue-500 flex items-center justify-center text-white font-bold shadow-md">
+                            AJ</div>
+                        <div>
+                            <h4 class="font-bold text-surface-900">Abdellah J.</h4>
+                            <p class="text-xs text-surface-500">abdellah@jobintech.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 mb-4"><span
+                            class="text-[10px] font-bold bg-red-50 text-red-500 px-2.5 py-1 rounded-full">Admin</span><span
+                            class="text-[10px] font-bold bg-blue-50 text-blue-500 px-2.5 py-1 rounded-full">Manager</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button
+                            class="flex-1 py-2 text-xs font-semibold border border-surface-200 text-surface-700 rounded-xl hover:bg-surface-50 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-pen-to-square mr-1"></i>Edit</button>
+                        <button
+                            class="px-3 py-2 text-xs text-surface-400 hover:text-red-500 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <!-- User Card 2 -->
+                <div class="card-hover bg-white rounded-2xl border border-surface-200 shadow-sm p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-br from-violet-400 to-violet-500 flex items-center justify-center text-white font-bold shadow-md">
+                            SK</div>
+                        <div>
+                            <h4 class="font-bold text-surface-900">Sarah K.</h4>
+                            <p class="text-xs text-surface-500">sarah@jobintech.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 mb-4"><span
+                            class="text-[10px] font-bold bg-brand-50 text-brand-600 px-2.5 py-1 rounded-full">HR</span><span
+                            class="text-[10px] font-bold bg-blue-50 text-blue-500 px-2.5 py-1 rounded-full">Manager</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button
+                            class="flex-1 py-2 text-xs font-semibold border border-surface-200 text-surface-700 rounded-xl hover:bg-surface-50 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-pen-to-square mr-1"></i>Edit</button>
+                        <button
+                            class="px-3 py-2 text-xs text-surface-400 hover:text-red-500 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <!-- User Card 3 -->
+                <div class="card-hover bg-white rounded-2xl border border-surface-200 shadow-sm p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-400 to-brand-500 flex items-center justify-center text-white font-bold shadow-md">
+                            KB</div>
+                        <div>
+                            <h4 class="font-bold text-surface-900">Karim B.</h4>
+                            <p class="text-xs text-surface-500">karim@jobintech.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 mb-4"><span
+                            class="text-[10px] font-bold bg-surface-100 text-surface-600 px-2.5 py-1 rounded-full">Employee</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button
+                            class="flex-1 py-2 text-xs font-semibold border border-surface-200 text-surface-700 rounded-xl hover:bg-surface-50 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-pen-to-square mr-1"></i>Edit</button>
+                        <button
+                            class="px-3 py-2 text-xs text-surface-400 hover:text-red-500 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <!-- User Card 4 -->
+                <div class="card-hover bg-white rounded-2xl border border-surface-200 shadow-sm p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-amber-500 flex items-center justify-center text-white font-bold shadow-md">
+                            FZ</div>
+                        <div>
+                            <h4 class="font-bold text-surface-900">Fatima Z.</h4>
+                            <p class="text-xs text-surface-500">fatima@jobintech.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 mb-4"><span
+                            class="text-[10px] font-bold bg-surface-100 text-surface-600 px-2.5 py-1 rounded-full">Employee</span><span
+                            class="text-[10px] font-bold bg-violet-50 text-violet-500 px-2.5 py-1 rounded-full">Observer</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button
+                            class="flex-1 py-2 text-xs font-semibold border border-surface-200 text-surface-700 rounded-xl hover:bg-surface-50 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-pen-to-square mr-1"></i>Edit</button>
+                        <button
+                            class="px-3 py-2 text-xs text-surface-400 hover:text-red-500 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <!-- User Card 5 -->
+                <div class="card-hover bg-white rounded-2xl border border-surface-200 shadow-sm p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-br from-red-400 to-red-500 flex items-center justify-center text-white font-bold shadow-md">
+                            MR</div>
+                        <div>
+                            <h4 class="font-bold text-surface-900">Maria R.</h4>
+                            <p class="text-xs text-surface-500">maria@jobintech.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 mb-4"><span
+                            class="text-[10px] font-bold bg-amber-50 text-amber-600 px-2.5 py-1 rounded-full">Finance</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button
+                            class="flex-1 py-2 text-xs font-semibold border border-surface-200 text-surface-700 rounded-xl hover:bg-surface-50 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-pen-to-square mr-1"></i>Edit</button>
+                        <button
+                            class="px-3 py-2 text-xs text-surface-400 hover:text-red-500 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <!-- User Card 6 -->
+                <div class="card-hover bg-white rounded-2xl border border-surface-200 shadow-sm p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-white font-bold shadow-md">
+                            <i class="fa-solid fa-robot text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-surface-900">AI Agent</h4>
+                            <p class="text-xs text-surface-500">ai@jobintech.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 mb-4"><span
+                            class="text-[10px] font-bold bg-brand-50 text-brand-600 px-2.5 py-1 rounded-full">AI</span><span
+                            class="text-[10px] font-bold bg-surface-100 text-surface-600 px-2.5 py-1 rounded-full">System</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button
+                            class="flex-1 py-2 text-xs font-semibold border border-surface-200 text-surface-700 rounded-xl hover:bg-surface-50 transition-smooth cursor-pointer"><i
+                                class="fa-solid fa-gear mr-1"></i>Configure</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
 </body>
 
 </html>
